@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Create a beautiful diamond ring photo design with colourful gemstone backgrounds. Upload a photo, customize the diamond colours and download or share your creation.">
+<title>Diamond Ring Photo Studio</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-81X622TYDG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-81X622TYDG');
+</script>
+
+
+<style>
+:root{--ink:#20243a;--muted:#687087;--accent:#8b4de8;--line:#e8e5f0;--surface:#fff;--bg:#f6f4fb}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f8f5ff,#eef5ff);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{padding:28px 18px 20px;text-align:center;background:linear-gradient(120deg,#4c247f,#8c4de8 55%,#d66ca9);color:white}
+header h1{margin:0 0 8px;font-size:clamp(25px,4vw,38px)}header p{margin:0;color:#f4eaff}
+.wrap{max-width:1180px;margin:24px auto;padding:0 16px 36px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px}
+.panel,.preview{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px #31205d12}
+.panel{padding:20px}.panel h2{font-size:18px;margin:0 0 16px}.field{margin:0 0 17px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#45435a}
+input[type=file],select,input[type=color]{width:100%}input[type=file]{padding:10px;border:1px dashed #c9bbdf;border-radius:10px;background:#fbf9ff}
+select{padding:11px;border:1px solid #dcd6e8;border-radius:10px;background:white;color:var(--ink)}
+input[type=color]{height:42px;border:1px solid #ddd;border-radius:9px;padding:3px;background:white}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.value{float:right;color:var(--accent);font-weight:700}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+button{border:0;border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-1px);filter:brightness(.97)}
+.primary{grid-column:1/-1;background:linear-gradient(100deg,#7136c5,#b14cbd);color:white}
+.secondary{background:#f0eafa;color:#5c3294}.dark{background:#24233a;color:white}.light{background:#f3f4f8;color:#36364b}
+.preview{padding:18px;display:flex;flex-direction:column;align-items:center;min-width:0}
+.preview-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.preview-top h2{font-size:18px;margin:0}.preview-top span{font-size:12px;color:var(--muted)}
+.canvas-wrap{width:100%;max-width:760px;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle,#fff,#f7f1ff);border:1px solid #eee7f7;border-radius:14px;padding:10px;min-height:360px}
+canvas{display:block;width:100%;height:auto;max-width:720px;border-radius:10px}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.5}
+footer{text-align:center;padding:0 15px 25px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}.panel{order:1}.preview{order:2}.canvas-wrap{min-height:250px}}
+</style>
+</head>
+<body>
+<header>
+<h1>💎 Diamond Ring Photo Studio</h1>
+<p>Turn your photo into a sparkling gemstone-frame creation</p>
+</header>
+<main class="wrap">
+<section class="panel">
+<h2>Customize Your Design</h2>
+<div class="field"><label for="photo">Upload your photo</label><input id="photo" type="file" accept="image/*"><div class="small">Your photo stays in your browser; it is not uploaded to a server.</div></div>
+<div class="field"><label for="theme">Diamond colour theme</label>
+<select id="theme">
+<option value="rainbow">Rainbow diamonds</option><option value="ruby">Ruby red</option><option value="sapphire">Sapphire blue</option><option value="emerald">Emerald green</option><option value="amethyst">Amethyst purple</option><option value="rose">Rose pink</option><option value="ice">Crystal ice</option><option value="gold">Golden champagne</option><option value="ocean">Ocean mix</option><option value="sunset">Sunset mix</option><option value="custom">My custom colour</option>
+</select></div>
+<div class="field"><label for="customColor">Custom diamond colour</label><input id="customColor" type="color" value="#a855f7"></div>
+<div class="field"><label for="shape">Photo frame shape</label><select id="shape"><option value="oval">Oval portrait</option><option value="circle">Circle</option><option value="rounded">Rounded rectangle</option><option value="diamond">Diamond</option></select></div>
+<div class="field"><label for="size">Photo size <span class="value" id="sizeVal">70%</span></label><input id="size" type="range" min="48" max="84" value="70"></div>
+<div class="field"><label for="count">Diamonds around ring <span class="value" id="countVal">48</span></label><input id="count" type="range" min="20" max="100" value="48"></div>
+<div class="field"><label for="sparkle">Sparkle effect <span class="value" id="sparkleVal">70%</span></label><input id="sparkle" type="range" min="0" max="100" value="70"></div>
+<div class="field"><label for="bg">Background colour</label><input id="bg" type="color" value="#fffaff"></div>
+<div class="actions">
+<button class="primary" id="generate">✨ Generate Diamond Photo</button>
+<button class="secondary" id="download">Download PNG</button>
+<button class="secondary" id="copy">Copy Image</button>
+<button class="dark" id="email">Email</button>
+<button class="light" id="share">Share</button>
+</div>
+<p class="small" id="status" aria-live="polite">Upload a photo and select a diamond theme to begin.</p>
+</section>
+<section class="preview">
+<div class="preview-top"><h2>Your Diamond Photo</h2><span>High-resolution PNG output</span></div>
+<div class="canvas-wrap"><canvas id="canvas" width="1200" height="1200"></canvas></div>
+<p class="hint">Tip: Choose a contrasting diamond colour to make the gemstone ring stand out.</p>
+</section>
+</main>
+<footer>Diamond Ring Photo Studio · Private, browser-based photo processing</footer>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+let photo = null, generated = false;
+const themes = {
+ rainbow:['#ef476f','#ff9f1c','#ffd166','#06d6a0','#118ab2','#8b5cf6','#ec4899'],
+ ruby:['#7f001d','#c8102e','#f04462','#ff9aab','#9e1235'],
+ sapphire:['#071d63','#1646a0','#2684d9','#72c7ff','#b9e7ff'],
+ emerald:['#064e3b','#07845c','#18b879','#75d6a6','#c0f4d7'],
+ amethyst:['#4c1d95','#7136c5','#9b5de5','#c084fc','#e9d5ff'],
+ rose:['#9d174d','#db2777','#f472b6','#fbcfe8','#fff0f6'],
+ ice:['#6d9db7','#a8d8ea','#e0fbfc','#ffffff','#8ecae6'],
+ gold:['#8a5a00','#c28a18','#f2c14e','#ffe6a7','#fff4d6'],
+ ocean:['#023e8a','#0077b6','#00b4d8','#48cae4','#90e0ef'],
+ sunset:['#9d174d','#e85d04','#f48c06','#ffba08','#ffd6a5']
+};
+function fitImage(img, x, y, w, h) {
+ const scale=Math.min(w/img.width,h/img.height), sw=img.width*scale, sh=img.height*scale;
+ ctx.drawImage(img,x+(w-sw)/2,y+(h-sh)/2,sw,sh);
+}
+function polygon(points){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();}
+function diamond(cx,cy,r,color,angle=0){
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);
+ const pts=[{x:0,y:-r},{x:r*.78,y:-r*.42},{x:r,y:0},{x:r*.78,y:r*.42},{x:0,y:r},{x:-r*.78,y:r*.42},{x:-r,y:0},{x:-r*.78,y:-r*.42}];
+ const g=ctx.createLinearGradient(-r,-r,r,r);g.addColorStop(0,'#ffffff');g.addColorStop(.22,color);g.addColorStop(.62,color);g.addColorStop(1,'#ffffff');
+ polygon(pts);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(0,-r);ctx.lineTo(0,r);ctx.moveTo(-r,0);ctx.lineTo(r,0);ctx.strokeStyle='rgba(255,255,255,.62)';ctx.lineWidth=1.4;ctx.stroke();
+ ctx.restore();
+}
+function draw(){
+ const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+ ctx.clearRect(0,0,W,H);ctx.fillStyle=$('bg').value;ctx.fillRect(0,0,W,H);
+ // Subtle radial backdrop
+ const back=ctx.createRadialGradient(cx,cy,80,cx,cy,590);back.addColorStop(0,'rgba(255,255,255,.0)');back.addColorStop(1,'rgba(120,70,170,.12)');ctx.fillStyle=back;ctx.fillRect(0,0,W,H);
+ const ringR=425, photoPct=Number($('size').value)/100;
+ const shape=$('shape').value;
+ const frameW=ringR*1.62*photoPct/.70, frameH=ringR*1.62*photoPct/.70;
+ // ring underlay / metal setting
+ ctx.save();ctx.beginPath();ctx.ellipse(cx,cy,ringR+8,ringR+8,0,0,Math.PI*2);ctx.strokeStyle='#b78b45';ctx.lineWidth=24;ctx.stroke();
+ ctx.beginPath();ctx.ellipse(cx,cy,ringR-8,ringR-8,0,0,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=7;ctx.stroke();ctx.restore();
+ // photo clipping frame
+ let fw=frameW,fh=frameH;
+ if(shape==='circle'||shape==='oval'){fw=shape==='circle'?Math.min(frameW,frameH):frameW;fh=shape==='circle'?fw:frameH;}
+ if(shape==='rounded'){fw=frameW*1.12;fh=frameH*.88;}
+ if(shape==='diamond'){fw=frameW*.98;fh=frameH*.98;}
+ ctx.save();ctx.beginPath();
+ if(shape==='circle'||shape==='oval')ctx.ellipse(cx,cy,fw/2,fh/2,0,0,Math.PI*2);
+ else if(shape==='diamond'){ctx.moveTo(cx,cy-fh/2);ctx.lineTo(cx+fw/2,cy);ctx.lineTo(cx,cy+fh/2);ctx.lineTo(cx-fw/2,cy);ctx.closePath();}
+ else {const x=cx-fw/2,y=cy-fh/2,r=44;ctx.moveTo(x+r,y);ctx.arcTo(x+fw,y,x+fw,y+fh,r);ctx.arcTo(x+fw,y+fh,x,y+fh,r);ctx.arcTo(x,y+fh,x,y,r);ctx.arcTo(x,y,x+fw,y,r);ctx.closePath();}
+ ctx.clip();
+ if(photo)fitImage(photo,cx-fw/2,cy-fh/2,fw,fh);else{ctx.fillStyle='#f0e6fa';ctx.fillRect(cx-fw/2,cy-fh/2,fw,fh);ctx.fillStyle='#7851a9';ctx.font='bold 38px Arial';ctx.textAlign='center';ctx.fillText('Upload Your Photo',cx,cy);}
+ ctx.restore();
+ // inner border
+ ctx.save();ctx.beginPath();
+ if(shape==='circle'||shape==='oval')ctx.ellipse(cx,cy,fw/2,fh/2,0,0,Math.PI*2);
+ else if(shape==='diamond'){ctx.moveTo(cx,cy-fh/2);ctx.lineTo(cx+fw/2,cy);ctx.lineTo(cx,cy+fh/2);ctx.lineTo(cx-fw/2,cy);ctx.closePath();}
+ else ctx.roundRect(cx-fw/2,cy-fh/2,fw,fh,44);
+ ctx.strokeStyle='#fff';ctx.lineWidth=12;ctx.stroke();ctx.restore();
+ // gemstone ring, evenly spaced with slight alternating size
+ const count=Number($('count').value), colors=$('theme').value==='custom'?[$('customColor').value]:themes[$('theme').value];
+ for(let i=0;i<count;i++){
+   const a=-Math.PI/2+(i/count)*Math.PI*2, r=ringR;
+   const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+   const col=colors[i%colors.length], sz=25+(i%3===0?5:0);
+   // tiny gold prong behind each stone
+   ctx.beginPath();ctx.arc(x,y,sz+7,0,Math.PI*2);ctx.fillStyle='#c99b4e';ctx.fill();
+   diamond(x,y,sz,col,a);
+ }
+ // sparkle glints
+ const sparkle=Number($('sparkle').value)/100;
+ if(sparkle>0){for(let i=0;i<Math.round(34*sparkle);i++){
+   const a=(i*2.39996),rr=ringR+((i%3)-1)*43,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr,s=5+(i%4)*2;
+   ctx.save();ctx.translate(x,y);ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=3;
+   ctx.beginPath();ctx.moveTo(-s,0);ctx.lineTo(s,0);ctx.moveTo(0,-s);ctx.lineTo(0,s);ctx.stroke();ctx.restore();
+ }}
+ // decorative corner glimmers
+ ctx.fillStyle='rgba(190,145,65,.9)';ctx.font='30px Georgia';ctx.textAlign='center';ctx.fillText('✦',120,140);ctx.fillText('✦',1080,140);ctx.fillText('✦',120,1060);ctx.fillText('✦',1080,1060);
+ generated=true;
+}
+function setStatus(t){$('status').textContent=t;}
+$('photo').addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){setStatus('Please choose a valid image file.');return;}
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{photo=img;draw();URL.revokeObjectURL(url);setStatus('Photo loaded. Your diamond design is ready.');};
+ img.onerror=()=>{URL.revokeObjectURL(url);setStatus('Could not load this image. Please try another file.');};img.src=url;
+});
+['theme','customColor','shape','size','count','sparkle','bg'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='size')$('sizeVal').textContent=$('size').value+'%';if(id==='count')$('countVal').textContent=$('count').value;if(id==='sparkle')$('sparkleVal').textContent=$('sparkle').value+'%';draw();}));
+$('generate').addEventListener('click',()=>{draw();setStatus(photo?'Diamond photo generated successfully.':'Preview generated. Upload a photo to personalize it.');});
+function blob(){return new Promise(resolve=>canvas.toBlob(resolve,'image/png'));}
+$('download').addEventListener('click',async()=>{draw();const b=await blob();if(!b){setStatus('Could not create the image.');return;}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='diamond-ring-photo.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);setStatus('PNG download started.');});
+$('copy').addEventListener('click',async()=>{draw();try{const b=await blob();if(!navigator.clipboard||!window.ClipboardItem)throw new Error('Clipboard image is not supported in this browser.');await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);setStatus('Image copied to clipboard.');}catch(err){setStatus(err.message||'Copy is unavailable. Try downloading the PNG instead.');}});
+$('email').addEventListener('click',()=>{draw();const subject=encodeURIComponent('My Diamond Ring Photo');const body=encodeURIComponent('I created this diamond ring photo with Diamond Ring Photo Studio. Please find the downloaded file attached.');window.location.href=`mailto:?subject=${subject}&body=${body}`;setStatus('Your email app is opening. Attach diamond-ring-photo.png after downloading it.');});
+$('share').addEventListener('click',async()=>{draw();try{const b=await blob();const file=new File([b],'diamond-ring-photo.png',{type:'image/png'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My Diamond Ring Photo',text:'Created with Diamond Ring Photo Studio'});setStatus('Share dialog opened.');}else{setStatus('Image sharing is not supported here. Download the PNG and share it from your device.');}}catch(err){if(err.name!=='AbortError')setStatus('Sharing was not completed. You can download the PNG instead.');}});
+draw();
+})();
+</script>
+</body>
+</html>

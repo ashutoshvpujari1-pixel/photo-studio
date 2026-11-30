@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Create a beautiful photo with colourful love and heart symbols in the background. Free online love photo maker.">
+<meta property="og:title" content="Love Photo Studio – Colourful Heart Backgrounds">
+<meta property="og:description" content="Add your photo to a beautiful colourful love-symbol background.">
+<title>Love Photo Studio | Colourful Heart Background Photo Maker</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-81X622TYDG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-81X622TYDG');
+</script>
+
+
+<style>
+:root{--ink:#24213b;--muted:#77748d;--purple:#7957d5;--line:#e9e4f2}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff4f8,#f5f0ff 55%,#fff8ed)}
+header{text-align:center;padding:30px 16px 25px;background:radial-gradient(circle at 15% 0%,#ffdbe9,transparent 34%),radial-gradient(circle at 90% 0%,#e6d9ff,transparent 35%)}
+.brand{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b34d85}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1px;margin:10px 0 8px}.subtitle{max-width:680px;margin:auto;color:var(--muted);line-height:1.55}
+main{max-width:1180px;margin:28px auto;padding:0 18px 45px}.layout{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.panel,.preview{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 15px 40px #6b4a8512}
+.panel{padding:22px}.preview{padding:20px;min-height:570px}
+h2{font-size:17px;margin:0 0 15px}
+.upload{display:block;text-align:center;padding:22px 12px;border:2px dashed #e5b8d0;background:#fff8fb;border-radius:15px;cursor:pointer}.upload:hover{border-color:#c35d91;background:#fff1f7}
+.upload .ico{font-size:34px}.upload strong{display:block;margin:8px 0 4px}.upload small{color:var(--muted)}input[type=file]{display:none}
+.group{margin-top:19px}.group label{display:block;font-weight:700;font-size:13px;margin-bottom:8px}
+select,input[type=range]{width:100%}select{padding:11px;border:1px solid var(--line);border-radius:10px;background:white;font-size:14px;color:var(--ink)}input[type=range]{accent-color:#c0528c}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
+button{border:0;border-radius:11px;padding:12px 10px;font-size:13px;font-weight:750;cursor:pointer;transition:.18s}
+button:disabled{opacity:.4;cursor:not-allowed}.primary{grid-column:1/-1;background:linear-gradient(100deg,#d34d8a,#8256d6);color:white;padding:14px}.primary:hover{filter:brightness(.96);transform:translateY(-1px)}
+.secondary{background:#f8eaf2;color:#9c376c}.neutral{background:#f1eff8;color:#554b76}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.preview-head h2{margin:0}
+.status{font-size:12px;color:#77748d;background:#f5f2f8;padding:6px 10px;border-radius:20px}
+.stage{min-height:455px;display:flex;align-items:center;justify-content:center;padding:12px;border-radius:15px;background:linear-gradient(135deg,#fff0f6,#f3eaff)}
+canvas{display:none;max-width:100%;max-height:650px;object-fit:contain;border-radius:8px;box-shadow:0 10px 28px #38204a2b}
+.empty{text-align:center;color:#a19bad;padding:30px}.empty div{font-size:55px;margin-bottom:12px}
+.hint{font-size:12px;line-height:1.55;color:var(--muted);margin-top:14px}
+footer{text-align:center;color:#9992a6;font-size:12px;padding:0 15px 24px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.preview{min-height:400px}.stage{min-height:300px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">♥ Creative Photo Tools</div>
+ <h1>Love Photo Studio</h1>
+ <p class="subtitle">Make your photo extra special with a beautiful background filled with colourful love symbols. Choose a style, customise the colours and create your own love-themed photo.</p>
+</header>
+<main>
+<div class="layout">
+<section class="panel">
+ <h2>1. Upload your photo</h2>
+ <label class="upload" for="photoInput"><div class="ico">📷</div><strong>Choose your photo</strong><small>Click here or drag and drop · JPG, PNG, WEBP</small></label>
+ <input id="photoInput" type="file" accept="image/*">
+ <div class="group"><label for="theme">Love background theme</label>
+  <select id="theme">
+   <option value="rainbow">Rainbow Love</option><option value="romantic">Romantic Pink & Red</option>
+   <option value="sunset">Sunset Love</option><option value="ocean">Ocean Blue Love</option>
+   <option value="purple">Purple Dream</option><option value="pastel">Pastel Hearts</option>
+   <option value="gold">Golden Love</option><option value="neon">Neon Love</option>
+   <option value="classic">Classic Red Hearts</option>
+  </select>
+ </div>
+ <div class="group"><label for="layout">Photo layout</label>
+  <select id="layout"><option value="portrait">Elegant portrait frame</option><option value="heart">Heart-shaped photo</option><option value="rounded">Rounded photo frame</option><option value="polaroid">Polaroid style</option></select>
+ </div>
+ <div class="group"><label for="density">Love symbol density: <output id="densityVal">Medium</output></label>
+  <input id="density" type="range" min="1" max="5" value="3">
+ </div>
+ <div class="group"><label for="size">Photo size: <output id="sizeVal">70%</output></label>
+  <input id="size" type="range" min="45" max="85" value="70">
+ </div>
+ <div class="actions">
+  <button class="primary" id="generate" disabled>♥ Create Love Photo</button>
+  <button class="secondary" id="download" disabled>⬇ Download</button>
+  <button class="secondary" id="copy" disabled>▣ Copy Image</button>
+  <button class="neutral" id="email" disabled>✉ Email</button>
+  <button class="neutral" id="share" disabled>↗ Share</button>
+ </div>
+ <p class="hint">Your photo is processed on your device and is not uploaded to a server. Use a clear photo for the best result.</p>
+</section>
+<section class="preview">
+ <div class="preview-head"><h2>2. Your love photo</h2><span class="status" id="status">Waiting for photo</span></div>
+ <div class="stage"><div class="empty" id="empty"><div>💗</div><strong>Your creation will appear here</strong><p>Upload a photo and click Create Love Photo.</p></div><canvas id="canvas"></canvas></div>
+ <p class="hint">The finished design includes colourful heart symbols, decorative sparkles and your selected photo layout. Download the result as a high-quality PNG.</p>
+</section>
+</div>
+</main>
+<footer>Love Photo Studio · A free browser-based creative photo tool</footer>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id), input=$('photoInput'),canvas=$('canvas'),ctx=canvas.getContext('2d');
+ let img=null,ready=false,filename='love-photo.png';
+ const palettes={
+ rainbow:['#ff4d8d','#ff8a45','#ffd447','#4cc9a6','#4f9dff','#a879ef'],
+ romantic:['#ff1744','#f45b8b','#ff8fab','#c9184a','#ffb3c6'],
+ sunset:['#ff5e5b','#ff9966','#ffca7a','#e85d9e','#b565a7'],
+ ocean:['#00b4d8','#48cae4','#4361ee','#4ea8de','#90e0ef'],
+ purple:['#7b2cbf','#9d4edd','#c77dff','#e0aaff','#f0c9ff'],
+ pastel:['#ffafcc','#bde0fe','#cdb4db','#ffc8dd','#caffbf'],
+ gold:['#d4a017','#f4c95d','#fff0a6','#e6a23c','#fff3c4'],
+ neon:['#ff00a8','#a100ff','#00d9ff','#7cff00','#ffea00'],
+ classic:['#d90429','#ef233c','#ff758f','#ffb3c1','#c9184a']
+ };
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function heart(c,x,y,s,color,alpha=1,rotation=0){
+  c.save();c.translate(x,y);c.rotate(rotation);c.globalAlpha=alpha;c.fillStyle=color;c.beginPath();
+  c.moveTo(0,s*.34);c.bezierCurveTo(-s*.9,-s*.15,-s*.48,-s*.85,0,-s*.48);
+  c.bezierCurveTo(s*.48,-s*.85,s*.9,-s*.15,0,s*.34);c.fill();c.restore();
+ }
+ function drawHeartMaskPhoto(x,y,w,h){
+  ctx.save();ctx.beginPath();ctx.moveTo(x+w/2,y+h*.92);
+  ctx.bezierCurveTo(x-w*.1,y+h*.62,x,y+h*.25,x+w*.25,y+h*.25);
+  ctx.bezierCurveTo(x+w*.39,y+h*.25,x+w*.48,y+h*.36,x+w/2,y+h*.42);
+  ctx.bezierCurveTo(x+w*.52,y+h*.36,x+w*.61,y+h*.25,x+w*.75,y+h*.25);
+  ctx.bezierCurveTo(x+w,y+h*.25,x+w*1.1,y+h*.62,x+w/2,y+h*.92);ctx.closePath();ctx.clip();
+  ctx.drawImage(img,x,y,w,h);ctx.restore();
+ }
+ function draw(){
+  if(!img)return;
+  const W=1200,H=1000,theme=$('theme').value,colors=palettes[theme],density=+$('density').value,photoPct=+$('size').value/100,layout=$('layout').value;
+  canvas.width=W;canvas.height=H;
+  const bg=ctx.createLinearGradient(0,0,W,H);
+  const bgColors={rainbow:['#fff0f5','#f1eaff'],romantic:['#ffe0e9','#ffd1dc'],sunset:['#fff0d9','#ffd6e7'],ocean:['#dff8ff','#dfe7ff'],purple:['#f5e5ff','#e6d9ff'],pastel:['#fff0f5','#eaf5ff'],gold:['#fff5d9','#fbe7c1'],neon:['#24113c','#32154a'],classic:['#fff0f1','#ffe0e5']}[theme];
+  bg.addColorStop(0,bgColors[0]);bg.addColorStop(1,bgColors[1]);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  // Soft decorative glows
+  for(let i=0;i<18;i++){ctx.beginPath();ctx.fillStyle=colors[i%colors.length]+'18';ctx.arc(rand(0,W),rand(0,H),rand(35,120),0,Math.PI*2);ctx.fill();}
+  // Scatter heart symbols across the canvas
+  const count=[35,60,95,135,180][density-1];
+  for(let i=0;i<count;i++){
+   const x=rand(18,W-18),y=rand(18,H-18),s=rand(20,75)*(density<3?.9:1);
+   heart(ctx,x,y,s,colors[i%colors.length],rand(.42,.88),rand(-.5,.5));
+  }
+  // Small sparkles and dots
+  for(let i=0;i<90;i++){const x=rand(0,W),y=rand(0,H),r=rand(1.5,4);ctx.fillStyle=colors[i%colors.length];ctx.globalAlpha=.5;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+  ctx.globalAlpha=1;
+  // Main photo dimensions, keep entire source visible
+  const maxW=W*photoPct,maxH=H*.76,scale=Math.min(maxW/img.naturalWidth,maxH/img.naturalHeight);
+  let pw=img.naturalWidth*scale,ph=img.naturalHeight*scale;
+  if(layout==='heart'){pw=Math.min(maxW,Math.max(ph*.88,pw));ph=Math.min(maxH,Math.max(pw*1.04,ph));}
+  const x=(W-pw)/2,y=(H-ph)/2;
+  // soft shadow
+  ctx.save();ctx.shadowColor='#4b174d55';ctx.shadowBlur=32;ctx.shadowOffsetY=12;
+  if(layout==='heart'){drawHeartMaskPhoto(x,y,pw,ph);}
+  else{
+   const radius=layout==='rounded'?46:layout==='polaroid'?8:28;
+   const pad=layout==='polaroid'?30:18,bottom=layout==='polaroid'?100:18;
+   const bx=x-pad,by=y-pad,bw=pw+pad*2,bh=ph+pad+bottom;
+   ctx.fillStyle=layout==='polaroid'?'#fffdfb':'#ffffff';ctx.beginPath();ctx.roundRect(bx,by,bw,bh,radius);ctx.fill();
+   ctx.shadowColor='transparent';ctx.shadowBlur=0;
+   ctx.save();ctx.beginPath();ctx.roundRect(x,y,pw,ph,layout==='rounded'?34:12);ctx.clip();ctx.drawImage(img,x,y,pw,ph);ctx.restore();
+   if(layout==='polaroid'){ctx.fillStyle='#9c4775';ctx.font='italic 34px Georgia';ctx.textAlign='center';ctx.fillText('With Love ♥',W/2,y+ph+66);}
+  }
+  ctx.restore();
+  // Highlight hearts around photo frame
+  const accents=[[W*.16,H*.22],[W*.84,H*.2],[W*.15,H*.78],[W*.85,H*.78],[W*.5,H*.09],[W*.5,H*.91]];
+  accents.forEach((p,i)=>heart(ctx,p[0],p[1],68,colors[(i+2)%colors.length],.95,rand(-.15,.15)));
+  // subtle border for the heart cut-out and canvas
+  if(layout==='heart'){ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=9;ctx.globalAlpha=.9;ctx.beginPath();ctx.moveTo(x+pw/2,y+ph*.92);ctx.bezierCurveTo(x,y+ph*.62,x,y+ph*.25,x+pw*.25,y+ph*.25);ctx.bezierCurveTo(x+pw*.39,y+ph*.25,x+pw*.48,y+ph*.36,x+pw/2,y+ph*.42);ctx.bezierCurveTo(x+pw*.52,y+ph*.36,x+pw*.61,y+ph*.25,x+pw*.75,y+ph*.25);ctx.bezierCurveTo(x+pw,y+ph*.25,x+pw,y+ph*.62,x+pw/2,y+ph*.92);ctx.stroke();ctx.restore();}
+  $('empty').style.display='none';canvas.style.display='block';ready=true;
+  [$('download'),$('copy'),$('email'),$('share')].forEach(b=>b.disabled=false);
+  $('status').textContent='Love photo created';
+ }
+ function load(file){if(!file)return;if(!file.type.startsWith('image/')){alert('Please select a valid image file.');return;}
+  const url=URL.createObjectURL(file),image=new Image();image.onload=()=>{img=image;filename=(file.name.replace(/\.[^.]+$/,'')||'photo')+'-love.png';$('generate').disabled=false;$('status').textContent='Photo ready';ready=false;[$('download'),$('copy'),$('email'),$('share')].forEach(b=>b.disabled=true);canvas.style.display='none';$('empty').style.display='block';URL.revokeObjectURL(url);};image.onerror=()=>{alert('Unable to open this image.');URL.revokeObjectURL(url);};image.src=url;
+ }
+ input.addEventListener('change',e=>load(e.target.files[0]));
+ $('generate').addEventListener('click',draw);
+ $('density').addEventListener('input',e=>$('densityVal').textContent=['Very low','Low','Medium','High','Maximum'][e.target.value-1]);
+ $('size').addEventListener('input',e=>$('sizeVal').textContent=e.target.value+'%');
+ $('download').addEventListener('click',()=>{if(!ready)return;canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);},'image/png');});
+ $('copy').addEventListener('click',async()=>{try{const b=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!navigator.clipboard||!window.ClipboardItem)throw Error('Image copying is not supported in this browser.');await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);$('status').textContent='Image copied';}catch(e){alert(e.message+' You can download the image instead.');}});
+ $('email').addEventListener('click',()=>{location.href='mailto:?subject='+encodeURIComponent('My Love Photo')+'&body='+encodeURIComponent('I created this love-themed photo. Please attach the downloaded PNG image to this email.');});
+ $('share').addEventListener('click',async()=>{try{const b=await new Promise(r=>canvas.toBlob(r,'image/png'));const f=new File([b],filename,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'My Love Photo',text:'Created with Love Photo Studio'});else if(navigator.share)await navigator.share({title:'My Love Photo',text:'I created this photo with Love Photo Studio.'});else alert('Sharing is not supported by this browser. Use Download or Copy Image instead.');}catch(e){if(e.name!=='AbortError')alert('Could not share from this browser.');}});
+ const drop=$('photoInput').previousElementSibling;
+ ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.borderColor='#c0528c';}));
+ ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.borderColor='';}));
+ drop.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+})();
+</script>
+</body>
+</html>
