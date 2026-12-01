@@ -1,0 +1,1342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Wish Card Studio | Photo Studio</title>
+
+<meta name="description" content="Create beautiful personalized birthday cards using your own photo. Choose from 20 colourful and premium birthday backgrounds. Download, copy, email and share.">
+
+<meta name="keywords" content="Birthday Card Maker, Birthday Wishes, Photo Birthday Card, Greeting Card Generator, Birthday Photo Studio">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-81X622TYDG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-81X622TYDG');
+</script>
+
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5fb;
+    color: #252542;
+}
+
+header {
+    background: linear-gradient(120deg,#6a11cb,#2575fc,#ff4b91);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin-bottom: 0;
+    font-size: 15px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px #00000010;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #5422b9;
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d4d4e5;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.background-section {
+    margin-bottom: 25px;
+}
+
+.background-section h3 {
+    color: #444;
+    font-size: 17px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.backgrounds {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
+    gap: 13px;
+}
+
+.bg-option {
+    height: 100px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 27px;
+    transition: .2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-option:hover {
+    transform: translateY(-3px);
+}
+
+.bg-option.selected {
+    border: 4px solid #24243e;
+    outline: 2px solid #ffbd35;
+}
+
+.bg-option small {
+    position: absolute;
+    bottom: 7px;
+    font-size: 11px;
+    font-weight: bold;
+    text-shadow: 0 1px 3px #000;
+    text-align: center;
+}
+
+button {
+    padding: 12px 19px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+    transition: .2s;
+}
+
+button:hover {
+    opacity: .88;
+    transform: translateY(-2px);
+}
+
+.generate {
+    background: linear-gradient(120deg,#7b2ff7,#f107a3);
+    padding: 15px 30px;
+    font-size: 17px;
+}
+
+.download { background: #148447; }
+.copy { background: #2457b7; }
+.email { background: #e47719; }
+.share { background: #812bc1; }
+
+.preview {
+    text-align: center;
+    overflow: hidden;
+}
+
+canvas {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #00000025;
+    background: white;
+}
+
+.actions {
+    margin-top: 20px;
+}
+
+#status {
+    color: #148447;
+    font-weight: bold;
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+.hint {
+    color: #777;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+@media(max-width:600px) {
+    header h1 { font-size: 23px; }
+    .panel { padding: 15px; }
+    button { font-size: 13px; }
+    .backgrounds {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎂 Birthday Wish Card Studio 🎉</h1>
+    <p>Create Beautiful Personalized Birthday Greeting Cards</p>
+</header>
+
+<div class="container">
+
+    <!-- PHOTO AND DETAILS -->
+
+    <div class="panel">
+
+        <h2>1. Upload Photo & Enter Details</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Upload Birthday Photo</label>
+                <input type="file" id="photo" accept="image/*">
+                <p class="hint">Select a JPG, PNG or WebP photo.</p>
+            </div>
+
+            <div>
+                <label>Birthday Person's Name</label>
+                <input type="text" id="personName"
+                       placeholder="Enter birthday person's name">
+            </div>
+
+            <div>
+                <label>Birthday Message</label>
+                <textarea id="wishMessage">Wishing you a day filled with happiness, laughter, love and beautiful memories. May all your dreams come true!</textarea>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACKGROUND SELECTION -->
+
+    <div class="panel">
+
+        <h2>2. Select Birthday Background</h2>
+
+        <p>Choose your favourite birthday card design.</p>
+
+        <div class="background-section">
+
+            <h3>🎈 Classic Birthday Backgrounds</h3>
+
+            <div class="backgrounds" id="backgrounds">
+
+                <div class="bg-option selected"
+                     data-bg="party"
+                     style="background:linear-gradient(135deg,#ff512f,#dd2476)">
+                    🎈<small>Party Celebration</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="royal"
+                     style="background:linear-gradient(135deg,#141e30,#4a148c)">
+                    👑<small>Royal Birthday</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="pink"
+                     style="background:linear-gradient(135deg,#ff758c,#ff7eb3)">
+                    💖<small>Pink Love</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="gold"
+                     style="background:linear-gradient(135deg,#f7971e,#ffd200)">
+                    ✨<small>Golden Wishes</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="blue"
+                     style="background:linear-gradient(135deg,#2193b0,#6dd5ed)">
+                    🎊<small>Blue Party</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="purple"
+                     style="background:linear-gradient(135deg,#654ea3,#eaafc8)">
+                    🎂<small>Dreamy Purple</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="green"
+                     style="background:linear-gradient(135deg,#11998e,#38ef7d)">
+                    🌿<small>Fresh Celebration</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="fireworks"
+                     style="background:linear-gradient(135deg,#000428,#004e92)">
+                    🎆<small>Fireworks</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="rainbow"
+                     style="background:linear-gradient(135deg,#ff0084,#3300ff)">
+                    🌈<small>Rainbow Party</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="elegant"
+                     style="background:linear-gradient(135deg,#232526,#414345)">
+                    🥂<small>Elegant Birthday</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="background-section">
+
+            <h3>✨ Premium Modern & Classy Backgrounds</h3>
+
+            <div class="backgrounds">
+
+                <div class="bg-option"
+                     data-bg="champagne"
+                     style="background:linear-gradient(135deg,#bf953f,#fcf6ba,#aa771c)">
+                    ✨<small>Champagne Gold</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="rosegold"
+                     style="background:linear-gradient(135deg,#b76e79,#f7cac9)">
+                    💗<small>Rose Gold</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="blackgold"
+                     style="background:linear-gradient(135deg,#000000,#bf953f)">
+                    👑<small>Black & Gold</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="marble"
+                     style="background:linear-gradient(135deg,#ffffff,#d8d0c5)">
+                    🤍<small>White Marble</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="midnight"
+                     style="background:linear-gradient(135deg,#020024,#243b70)">
+                    🌙<small>Midnight Blue</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="floral"
+                     style="background:linear-gradient(135deg,#f8e8e8,#b7c9a8)">
+                    🌸<small>Floral Elegance</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="lavender"
+                     style="background:linear-gradient(135deg,#c3a6e8,#eee0ff)">
+                    💜<small>Lavender Dream</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="burgundy"
+                     style="background:linear-gradient(135deg,#4a001f,#a83250)">
+                    🍷<small>Royal Burgundy</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="pastel"
+                     style="background:linear-gradient(135deg,#f8d9c4,#f6e9d7)">
+                    🌷<small>Pastel Luxury</small>
+                </div>
+
+                <div class="bg-option"
+                     data-bg="aurora"
+                     style="background:linear-gradient(135deg,#134e5e,#71b280)">
+                    🌌<small>Aurora Glow</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- GENERATE BUTTON -->
+
+    <div class="panel" style="text-align:center">
+
+        <button class="generate" onclick="generateCard()">
+            🎂 Generate Birthday Wish Card
+        </button>
+
+    </div>
+
+
+    <!-- PREVIEW -->
+
+    <div class="panel preview">
+
+        <h2>3. Your Birthday Card Preview</h2>
+
+        <canvas id="card" width="1000" height="1000"></canvas>
+
+        <div class="actions">
+
+            <button class="download" onclick="downloadCard()">
+                ⬇ Download
+            </button>
+
+            <button class="copy" onclick="copyCard()">
+                📋 Copy
+            </button>
+
+            <button class="email" onclick="emailCard()">
+                ✉ Email
+            </button>
+
+            <button class="share" onclick="shareCard()">
+                🔗 Share
+            </button>
+
+        </div>
+
+        <p id="status">
+            Upload a photo and click Generate Birthday Wish Card.
+        </p>
+
+    </div>
+
+</div>
+
+
+<footer>
+    Birthday Wish Card Studio | Create & Share Happiness ❤️
+</footer>
+
+
+<script>
+
+// ====================================
+// INITIALIZATION
+// ====================================
+
+const canvas = document.getElementById("card");
+const ctx = canvas.getContext("2d");
+
+let selectedBackground = "party";
+let uploadedImage = null;
+let generated = false;
+
+
+// ====================================
+// BACKGROUND COLORS
+// ====================================
+
+const backgrounds = {
+
+    party: ["#ff512f","#dd2476"],
+    royal: ["#141e30","#4a148c"],
+    pink: ["#ff758c","#ff7eb3"],
+    gold: ["#f7971e","#ffd200"],
+    blue: ["#2193b0","#6dd5ed"],
+    purple: ["#654ea3","#eaafc8"],
+    green: ["#11998e","#38ef7d"],
+    fireworks: ["#000428","#004e92"],
+    rainbow: ["#ff0084","#3300ff"],
+    elegant: ["#232526","#414345"],
+
+    champagne: ["#bf953f","#fcf6ba"],
+    rosegold: ["#b76e79","#f7cac9"],
+    blackgold: ["#000000","#bf953f"],
+    marble: ["#ffffff","#d8d0c5"],
+    midnight: ["#020024","#243b70"],
+    floral: ["#f8e8e8","#b7c9a8"],
+    lavender: ["#c3a6e8","#eee0ff"],
+    burgundy: ["#4a001f","#a83250"],
+    pastel: ["#f8d9c4","#f6e9d7"],
+    aurora: ["#134e5e","#71b280"]
+
+};
+
+
+// ====================================
+// SELECT BACKGROUND
+// ====================================
+
+document.querySelectorAll(".bg-option").forEach(option => {
+
+    option.addEventListener("click", function() {
+
+        document.querySelectorAll(".bg-option")
+            .forEach(el => el.classList.remove("selected"));
+
+        this.classList.add("selected");
+
+        selectedBackground = this.dataset.bg;
+
+    });
+
+});
+
+
+// ====================================
+// UPLOAD PHOTO
+// ====================================
+
+document.getElementById("photo").addEventListener("change", function(e) {
+
+    const file = e.target.files[0];
+
+    if(!file) return;
+
+    if(!file.type.startsWith("image/")) {
+
+        alert("Please select a valid image.");
+        this.value = "";
+        return;
+
+    }
+
+    if(file.size > 20 * 1024 * 1024) {
+
+        alert("Please select an image smaller than 20 MB.");
+        this.value = "";
+        return;
+
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        const img = new Image();
+
+        img.onload = function() {
+
+            uploadedImage = img;
+
+            generated = false;
+
+            document.getElementById("status").innerText =
+                "Photo uploaded successfully! Click Generate Birthday Wish Card.";
+
+        };
+
+        img.onerror = function() {
+
+            alert("Unable to load the selected photo.");
+
+        };
+
+        img.src = event.target.result;
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+// ====================================
+// DRAW BACKGROUND
+// ====================================
+
+function drawBackground() {
+
+    const colors = backgrounds[selectedBackground];
+
+    const gradient = ctx.createLinearGradient(0,0,1000,1000);
+
+    gradient.addColorStop(0,colors[0]);
+    gradient.addColorStop(1,colors[1]);
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0,0,1000,1000);
+
+    const luxury = [
+        "champagne","rosegold","blackgold",
+        "marble","midnight","floral",
+        "lavender","burgundy","pastel","aurora"
+    ];
+
+    // ====================================
+    // PREMIUM BACKGROUNDS
+    // ====================================
+
+    if(luxury.includes(selectedBackground)) {
+
+        const isLight = [
+            "marble","floral","lavender","pastel"
+        ].includes(selectedBackground);
+
+        const decoration = isLight
+            ? "#a68b6266"
+            : "#ffffff88";
+
+        // Elegant border
+
+        ctx.strokeStyle = decoration;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(35,35,930,930);
+
+        // Corner decorations
+
+        ctx.lineWidth = 4;
+
+        [
+            [65,65,1,1],
+            [935,65,-1,1],
+            [65,935,1,-1],
+            [935,935,-1,-1]
+
+        ].forEach(p => {
+
+            ctx.beginPath();
+
+            ctx.moveTo(p[0],p[1]+p[3]*65);
+            ctx.lineTo(p[0],p[1]);
+            ctx.lineTo(p[0]+p[2]*65,p[1]);
+
+            ctx.strokeStyle = decoration;
+            ctx.stroke();
+
+        });
+
+
+        // Floating particles
+
+        for(let i=0;i<90;i++) {
+
+            const x = Math.random()*1000;
+            const y = Math.random()*1000;
+
+            ctx.beginPath();
+
+            ctx.arc(x,y,Math.random()*3+1,0,Math.PI*2);
+
+            ctx.fillStyle =
+                ["champagne","blackgold","burgundy"].includes(selectedBackground)
+                ? "#ffd87599"
+                : "#ffffff77";
+
+            ctx.fill();
+
+        }
+
+
+        // Abstract luxury curves
+
+        if([
+            "champagne","rosegold","marble",
+            "pastel","lavender"
+        ].includes(selectedBackground)) {
+
+            for(let i=0;i<5;i++) {
+
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    500,500,
+                    350+i*35,
+                    420+i*30,
+                    -0.3,0,Math.PI*2
+                );
+
+                ctx.strokeStyle = decoration;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+            }
+
+        }
+
+
+        // Stars
+
+        if(["midnight","blackgold","burgundy"].includes(selectedBackground)) {
+
+            for(let i=0;i<35;i++) {
+
+                const x = Math.random()*1000;
+                const y = Math.random()*1000;
+
+                ctx.fillStyle = "#ffe4a6";
+                ctx.font = "20px Georgia";
+
+                ctx.fillText("✦",x,y);
+
+            }
+
+        }
+
+
+        // Floral petals
+
+        if(selectedBackground === "floral") {
+
+            for(let i=0;i<16;i++) {
+
+                const x = Math.random()*1000;
+                const y = Math.random()*1000;
+
+                ctx.save();
+
+                ctx.translate(x,y);
+                ctx.rotate(Math.random()*Math.PI);
+
+                for(let j=0;j<5;j++) {
+
+                    ctx.rotate(Math.PI*2/5);
+
+                    ctx.beginPath();
+
+                    ctx.ellipse(0,-18,9,20,0,0,Math.PI*2);
+
+                    ctx.fillStyle = "#ffffff66";
+                    ctx.fill();
+
+                }
+
+                ctx.restore();
+
+            }
+
+        }
+
+
+        // Aurora lighting
+
+        if(selectedBackground === "aurora") {
+
+            for(let i=0;i<5;i++) {
+
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    500,250+i*100,
+                    500,80,
+                    -0.2,0,Math.PI*2
+                );
+
+                ctx.strokeStyle = "#b5ffdb33";
+                ctx.lineWidth = 30;
+                ctx.stroke();
+
+            }
+
+        }
+
+        return;
+
+    }
+
+
+    // ====================================
+    // CLASSIC BACKGROUND EFFECTS
+    // ====================================
+
+    for(let i=0;i<65;i++) {
+
+        const x = Math.random()*1000;
+        const y = Math.random()*1000;
+
+        ctx.beginPath();
+
+        ctx.arc(x,y,Math.random()*12+3,0,Math.PI*2);
+
+        ctx.fillStyle =
+            ["#ffffff55","#ffff0088","#ffb6c188"][i%3];
+
+        ctx.fill();
+
+    }
+
+
+    // Balloons
+
+    const balloonColors = [
+        "#ffeb3b","#ff4081","#00e5ff",
+        "#76ff03","#ff9100"
+    ];
+
+    for(let i=0;i<9;i++) {
+
+        let x = 60+i*115;
+        let y = 100+(i%3)*35;
+
+        ctx.beginPath();
+
+        ctx.ellipse(x,y,25,34,0,0,Math.PI*2);
+
+        ctx.fillStyle = balloonColors[i%5];
+        ctx.fill();
+
+        ctx.strokeStyle = "#ffffff99";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.beginPath();
+
+        ctx.moveTo(x,y+34);
+        ctx.lineTo(x+5,y+90);
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+    }
+
+
+    // Fireworks
+
+    if(selectedBackground === "fireworks") {
+
+        for(let i=0;i<8;i++) {
+
+            const x = 100+Math.random()*800;
+            const y = 120+Math.random()*650;
+
+            for(let j=0;j<16;j++) {
+
+                const angle = Math.PI*2*j/16;
+
+                ctx.beginPath();
+
+                ctx.moveTo(x,y);
+
+                ctx.lineTo(
+                    x+Math.cos(angle)*60,
+                    y+Math.sin(angle)*60
+                );
+
+                ctx.strokeStyle = "#ffdf57";
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+            }
+
+        }
+
+    }
+
+
+    // Rainbow
+
+    if(selectedBackground === "rainbow") {
+
+        const colors = [
+            "#ff0000","#ff8800","#ffee00",
+            "#00cc44","#0088ff","#9900ff"
+        ];
+
+        colors.forEach((c,i) => {
+
+            ctx.beginPath();
+
+            ctx.arc(
+                500,430,
+                300-i*22,
+                Math.PI,
+                Math.PI*2
+            );
+
+            ctx.strokeStyle = c;
+            ctx.lineWidth = 20;
+            ctx.stroke();
+
+        });
+
+    }
+
+}
+
+
+// ====================================
+// DRAW UPLOADED PHOTO
+// ====================================
+
+function drawPhoto() {
+
+    const centerX = 500;
+    const centerY = 530;
+    const radius = 180;
+
+    // White photo frame
+
+    ctx.save();
+
+    ctx.shadowColor = "#00000077";
+    ctx.shadowBlur = 25;
+
+    ctx.beginPath();
+
+    ctx.arc(centerX,centerY,radius+15,0,Math.PI*2);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+
+    ctx.restore();
+
+
+    if(!uploadedImage) {
+
+        ctx.fillStyle = "#eeeeee";
+
+        ctx.beginPath();
+
+        ctx.arc(centerX,centerY,radius,0,Math.PI*2);
+
+        ctx.fill();
+
+        ctx.fillStyle = "#555555";
+        ctx.font = "bold 25px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText("UPLOAD YOUR PHOTO",centerX,centerY);
+
+        return;
+
+    }
+
+
+    // Circular photo clipping
+
+    ctx.save();
+
+    ctx.beginPath();
+
+    ctx.arc(centerX,centerY,radius,0,Math.PI*2);
+
+    ctx.clip();
+
+
+    // Maintain original photo proportions
+    // and fill the circular frame.
+
+    const scale = Math.max(
+        (radius*2)/uploadedImage.width,
+        (radius*2)/uploadedImage.height
+    );
+
+    const w = uploadedImage.width*scale;
+    const h = uploadedImage.height*scale;
+
+    ctx.drawImage(
+        uploadedImage,
+        centerX-w/2,
+        centerY-h/2,
+        w,
+        h
+    );
+
+    ctx.restore();
+
+
+    // White circular border
+
+    ctx.beginPath();
+
+    ctx.arc(centerX,centerY,radius+7,0,Math.PI*2);
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 12;
+
+    ctx.stroke();
+
+}
+
+
+// ====================================
+// GENERATE BIRTHDAY CARD
+// ====================================
+
+function generateCard() {
+
+    if(!uploadedImage) {
+
+        alert("Please upload a photo first.");
+        return;
+
+    }
+
+    drawBackground();
+
+
+    // Main decorative border
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 10;
+
+    ctx.strokeRect(22,22,956,956);
+
+
+    // ====================================
+    // BIRTHDAY HEADING
+    // ====================================
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+
+    ctx.shadowColor = "#00000066";
+    ctx.shadowBlur = 8;
+
+    ctx.font = "bold 72px Georgia";
+
+    ctx.fillText("HAPPY",500,175);
+
+    ctx.font = "bold 88px Georgia";
+
+    ctx.fillText("BIRTHDAY!",500,265);
+
+    ctx.shadowBlur = 0;
+
+
+    // ====================================
+    // PHOTO
+    // ====================================
+
+    drawPhoto();
+
+
+    // ====================================
+    // PERSON'S NAME
+    // ====================================
+
+    const name = document.getElementById("personName")
+        .value.trim();
+
+    if(name) {
+
+        ctx.fillStyle = "#ffffff";
+
+        ctx.font = "bold 48px Georgia";
+
+        ctx.shadowColor = "#00000088";
+        ctx.shadowBlur = 8;
+
+        ctx.fillText(name.substring(0,30),500,785);
+
+        ctx.shadowBlur = 0;
+
+    }
+
+
+    // ====================================
+    // BIRTHDAY MESSAGE
+    // ====================================
+
+    const message = document.getElementById("wishMessage")
+        .value.trim();
+
+    if(message) {
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "26px Arial";
+
+        const words = message.split(/\s+/);
+
+        let line = "";
+        let lines = [];
+
+        const maxWidth = 850;
+
+        words.forEach(word => {
+
+            const test = line + word + " ";
+
+            if(ctx.measureText(test).width > maxWidth) {
+
+                if(line) lines.push(line.trim());
+
+                line = word+" ";
+
+            } else {
+
+                line = test;
+
+            }
+
+        });
+
+        if(line) lines.push(line.trim());
+
+        // Show maximum 3 lines
+
+        lines = lines.slice(0,3);
+
+        if(words.length > 0 && lines.length === 3) {
+
+            const last = lines[2];
+
+            lines[2] = last.length > 65
+                ? last.substring(0,62)+"..."
+                : last;
+
+        }
+
+        let y = 840;
+
+        lines.forEach(text => {
+
+            ctx.fillText(text,500,y);
+            y += 38;
+
+        });
+
+    }
+
+
+    // ====================================
+    // DECORATIVE FOOTER
+    // ====================================
+
+    ctx.font = "38px Arial";
+
+    ctx.fillText("🎂  🎁  🎈  🎉",500,970);
+
+
+    generated = true;
+
+    document.getElementById("status").innerText =
+        "Your Birthday Wish Card is ready! Download, copy, email or share it.";
+
+}
+
+
+// ====================================
+// CHECK GENERATED CARD
+// ====================================
+
+function checkCard() {
+
+    if(!generated) {
+
+        alert("Please generate your birthday card first.");
+        return false;
+
+    }
+
+    return true;
+
+}
+
+
+// ====================================
+// DOWNLOAD CARD
+// ====================================
+
+function downloadCard() {
+
+    if(!checkCard()) return;
+
+    canvas.toBlob(blob => {
+
+        if(!blob) {
+
+            alert("Unable to download the card.");
+            return;
+
+        }
+
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+
+        a.href = url;
+        a.download = "Birthday_Wish_Card.png";
+
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url),1000);
+
+        document.getElementById("status").innerText =
+            "Birthday card downloaded successfully!";
+
+    },"image/png");
+
+}
+
+
+// ====================================
+// COPY CARD
+// ====================================
+
+async function copyCard() {
+
+    if(!checkCard()) return;
+
+    try {
+
+        if(!navigator.clipboard || !window.ClipboardItem) {
+
+            throw new Error("Clipboard image copying is not supported.");
+
+        }
+
+        const blob = await new Promise(resolve =>
+            canvas.toBlob(resolve,"image/png")
+        );
+
+        await navigator.clipboard.write([
+            new ClipboardItem({
+                "image/png":blob
+            })
+        ]);
+
+        document.getElementById("status").innerText =
+            "Birthday card copied! Paste it wherever images are supported.";
+
+    } catch(error) {
+
+        alert("Copy image is not supported in this browser or page context. Please use Download instead.");
+
+    }
+
+}
+
+
+// ====================================
+// EMAIL CARD
+// ====================================
+
+function emailCard() {
+
+    if(!checkCard()) return;
+
+    const name = document.getElementById("personName")
+        .value.trim();
+
+    const subject = encodeURIComponent(
+        name
+        ? "Birthday Wishes for "+name
+        : "Happy Birthday!"
+    );
+
+    const body = encodeURIComponent(
+        "Wishing you a very Happy Birthday!\n\n"+
+        document.getElementById("wishMessage").value+
+        "\n\nI created a special birthday card for you. Please find the downloaded birthday card attached."
+    );
+
+    window.location.href =
+        "mailto:?subject="+subject+"&body="+body;
+
+}
+
+
+// ====================================
+// SHARE CARD
+// ====================================
+
+async function shareCard() {
+
+    if(!checkCard()) return;
+
+    try {
+
+        const blob = await new Promise(resolve =>
+            canvas.toBlob(resolve,"image/png")
+        );
+
+        if(!blob) throw new Error("Unable to create image.");
+
+        const file = new File(
+            [blob],
+            "Birthday_Wish_Card.png",
+            {type:"image/png"}
+        );
+
+        if(navigator.canShare &&
+           navigator.canShare({files:[file]})) {
+
+            await navigator.share({
+
+                title:"Happy Birthday!",
+                text:"A special birthday wish for you!",
+                files:[file]
+
+            });
+
+        } else {
+
+            alert("Image sharing is not supported here. Please download the card and share it manually.");
+
+        }
+
+    } catch(error) {
+
+        if(error.name !== "AbortError") {
+
+            alert("Unable to share the card. Please download it instead.");
+
+        }
+
+    }
+
+}
+
+
+// ====================================
+// INITIAL PREVIEW
+// ====================================
+
+drawBackground();
+drawPhoto();
+
+</script>
+
+</body>
+</html>
