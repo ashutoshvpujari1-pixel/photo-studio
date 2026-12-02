@@ -1,0 +1,993 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Create beautiful living room wall photo designs. Upload your photo, choose a room style, resize and position your photo frame, and download your creation.">
+<title>Living Room Wall Photo Studio</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-81X622TYDG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-81X622TYDG');
+</script>
+
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f5f9;
+    color: #263247;
+}
+
+header {
+    background: linear-gradient(120deg, #172b4d, #365b85);
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 29px;
+}
+
+header p {
+    margin: 0;
+    color: #e1eaf5;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1450px;
+    margin: 22px auto;
+    padding: 0 16px;
+}
+
+.studio {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.controls, .preview-panel {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(25, 45, 75, 0.09);
+}
+
+.controls h2, .preview-panel h2 {
+    margin: 0 0 18px;
+    font-size: 19px;
+    color: #203957;
+}
+
+.control-group {
+    margin-bottom: 17px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.control-group small {
+    display: block;
+    color: #778397;
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+input[type="file"], select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d5dce6;
+    border-radius: 7px;
+    background: #fff;
+    color: #263247;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #2868aa;
+    cursor: pointer;
+}
+
+.value {
+    color: #1768b2;
+    font-weight: bold;
+    float: right;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+
+.primary {
+    background: #1768b2;
+    color: white;
+}
+
+.secondary {
+    background: #e9eef5;
+    color: #263b55;
+}
+
+.success {
+    background: #16835d;
+    color: white;
+}
+
+.preview-panel {
+    min-width: 0;
+}
+
+.canvas-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: #e9edf2;
+    border-radius: 10px;
+    border: 1px solid #dce2ea;
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hint {
+    color: #68778a;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #748094;
+    font-size: 12px;
+}
+
+@media (max-width: 850px) {
+    .studio {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .controls, .preview-panel {
+        padding: 14px;
+    }
+
+    button {
+        flex: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Living Room Wall Photo Studio</h1>
+    <p>Transform your photo into a beautiful living-room wall decoration</p>
+</header>
+
+<div class="container">
+<div class="studio">
+
+    <section class="controls">
+        <h2>Customize Your Photo</h2>
+
+        <div class="control-group">
+            <label for="photoUpload">Upload Your Photo</label>
+            <input type="file" id="photoUpload" accept="image/*">
+            <small>Choose a JPG, PNG or WebP image from your device.</small>
+        </div>
+
+        <div class="control-group">
+            <label for="roomStyle">Living Room Style</label>
+            <select id="roomStyle">
+                <option value="modern">Modern Luxury</option>
+                <option value="classic">Classic Living Room</option>
+                <option value="scandinavian">Scandinavian</option>
+                <option value="royal">Royal Living Room</option>
+                <option value="minimal">Minimalist Living Room</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="wallColor">Wall Color</label>
+            <select id="wallColor">
+                <option value="cream">Warm Cream</option>
+                <option value="white">Elegant White</option>
+                <option value="grey">Modern Grey</option>
+                <option value="blue">Royal Blue</option>
+                <option value="green">Sage Green</option>
+                <option value="beige">Soft Beige</option>
+                <option value="brick">Brick Wall</option>
+                <option value="wood">Wood Panel</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="frameStyle">Photo Frame Style</label>
+            <select id="frameStyle">
+                <option value="black">Black Frame</option>
+                <option value="gold">Golden Frame</option>
+                <option value="wood">Wooden Frame</option>
+                <option value="white">White Frame</option>
+                <option value="silver">Silver Frame</option>
+                <option value="none">No Frame</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="frameSize">
+                Photo Frame Size
+                <span class="value" id="frameSizeValue">75%</span>
+            </label>
+            <input type="range" id="frameSize"
+                   min="20" max="100" value="75" step="1">
+            <small>Increase the slider to make your photo frame larger.</small>
+        </div>
+
+        <div class="control-group">
+            <label for="verticalPosition">
+                Vertical Photo Position
+                <span class="value" id="verticalPositionValue">50%</span>
+            </label>
+            <input type="range" id="verticalPosition"
+                   min="0" max="100" value="50" step="1">
+            <small>Move the photo upwards or downwards on the wall.</small>
+        </div>
+
+        <div class="control-group">
+            <label for="decorLights">Decorative Lights</label>
+            <select id="decorLights">
+                <option value="warm">Warm Wall Lights</option>
+                <option value="white">White Wall Lights</option>
+                <option value="none">No Lights</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="decorations">Room Decorations</label>
+            <select id="decorations">
+                <option value="all">Plants and Decorations</option>
+                <option value="plants">Plants Only</option>
+                <option value="minimal">Minimal Decorations</option>
+                <option value="none">No Decorations</option>
+            </select>
+        </div>
+
+        <div class="button-row">
+            <button class="primary" id="generateBtn">
+                Generate Wall Photo
+            </button>
+            <button class="secondary" id="resetBtn">
+                Reset
+            </button>
+        </div>
+
+        <div class="button-row">
+            <button class="success" id="downloadBtn">
+                Download PNG
+            </button>
+        </div>
+
+        <p class="hint" id="status">
+            Upload a photo to get started. Adjust the size and position to create your design.
+        </p>
+    </section>
+
+    <section class="preview-panel">
+        <h2>Your Living Room Preview</h2>
+        <div class="canvas-wrap">
+            <canvas id="roomCanvas" width="1200" height="850"></canvas>
+        </div>
+        <p class="hint">
+            Your uploaded photo is displayed above the sofa. Use the controls to
+            customize the room and adjust the photo frame.
+        </p>
+    </section>
+
+</div>
+</div>
+
+<footer>
+    Living Room Wall Photo Studio | Create your own beautiful wall decoration
+</footer>
+
+<script>
+"use strict";
+
+const canvas = document.getElementById("roomCanvas");
+const ctx = canvas.getContext("2d");
+
+let uploadedPhoto = null;
+
+const $ = id => document.getElementById(id);
+
+const roomColors = {
+    cream: "#e9dfcc",
+    white: "#f2f1ed",
+    grey: "#c8cbd0",
+    blue: "#657f9e",
+    green: "#aab8a0",
+    beige: "#d7c4a8",
+    brick: "#a66d55",
+    wood: "#a77c55"
+};
+
+function roundRect(x, y, w, h, radius, fill, stroke) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+    }
+    if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+    }
+}
+
+function drawRoomBackground() {
+    const style = $("roomStyle").value;
+    const wallColor = roomColors[$("wallColor").value];
+
+    // Main wall
+    const wallGradient = ctx.createLinearGradient(0, 0, 0, 650);
+    wallGradient.addColorStop(0, lighten(wallColor, 14));
+    wallGradient.addColorStop(1, wallColor);
+
+    ctx.fillStyle = wallGradient;
+    ctx.fillRect(0, 0, 1200, 650);
+
+    // Wall panel patterns
+    if (style === "classic" || style === "royal") {
+        ctx.strokeStyle = "rgba(120,90,65,0.18)";
+        ctx.lineWidth = 5;
+
+        [70, 390, 810, 1130].forEach(x => {
+            ctx.strokeRect(x, 55, 250, 510);
+        });
+
+        ctx.strokeStyle = "rgba(255,255,255,0.35)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(85, 70, 220, 480);
+        ctx.strokeRect(405, 70, 380, 480);
+        ctx.strokeRect(825, 70, 290, 480);
+    }
+
+    if ($("wallColor").value === "brick") {
+        drawBrickWall();
+    }
+
+    if ($("wallColor").value === "wood") {
+        drawWoodWall();
+    }
+
+    // Floor
+    const floorGradient = ctx.createLinearGradient(0, 650, 0, 850);
+    floorGradient.addColorStop(0, "#b58e6b");
+    floorGradient.addColorStop(1, "#74513a");
+
+    ctx.fillStyle = floorGradient;
+    ctx.fillRect(0, 650, 1200, 200);
+
+    // Floor boards
+    ctx.strokeStyle = "rgba(60,35,20,0.18)";
+    ctx.lineWidth = 2;
+
+    for (let x = 0; x < 1200; x += 160) {
+        ctx.beginPath();
+        ctx.moveTo(x, 650);
+        ctx.lineTo(x, 850);
+        ctx.stroke();
+    }
+
+    for (let y = 710; y < 850; y += 55) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(1200, y);
+        ctx.stroke();
+    }
+
+    // Wall and floor border
+    ctx.fillStyle = "#8b715e";
+    ctx.fillRect(0, 642, 1200, 12);
+
+    // Wall lighting effect
+    const light = ctx.createRadialGradient(600, 300, 40, 600, 300, 650);
+    light.addColorStop(0, "rgba(255,255,255,0.16)");
+    light.addColorStop(1, "rgba(0,0,0,0.07)");
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, 1200, 650);
+}
+
+function lighten(hex, amount) {
+    const value = parseInt(hex.replace("#", ""), 16);
+    let r = (value >> 16) + amount;
+    let g = ((value >> 8) & 255) + amount;
+    let b = (value & 255) + amount;
+
+    r = Math.min(255, r);
+    g = Math.min(255, g);
+    b = Math.min(255, b);
+
+    return "#" + [r, g, b]
+        .map(v => v.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+function drawBrickWall() {
+    const colors = ["#a96e57", "#b67b62", "#99624e"];
+    let row = 0;
+
+    for (let y = 0; y < 640; y += 48) {
+        const offset = row % 2 ? -70 : 0;
+
+        for (let x = offset; x < 1250; x += 140) {
+            ctx.fillStyle = colors[(row + Math.floor(x / 140)) % 3];
+            ctx.globalAlpha = 0.16;
+            ctx.fillRect(x + 3, y + 3, 132, 43);
+        }
+
+        row++;
+    }
+
+    ctx.globalAlpha = 1;
+}
+
+function drawWoodWall() {
+    for (let x = 0; x < 1200; x += 100) {
+        const gradient = ctx.createLinearGradient(x, 0, x + 100, 0);
+        gradient.addColorStop(0, "rgba(65,35,15,0.12)");
+        gradient.addColorStop(0.5, "rgba(255,255,255,0.08)");
+        gradient.addColorStop(1, "rgba(65,35,15,0.13)");
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(x, 0, 100, 640);
+
+        ctx.strokeStyle = "rgba(70,45,25,0.15)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, 0, 100, 640);
+    }
+}
+
+function drawRug() {
+    const style = $("roomStyle").value;
+    const rugColor = style === "royal" ? "#744d62" :
+                     style === "minimal" ? "#d5cbbd" : "#a98d72";
+
+    ctx.save();
+
+    ctx.fillStyle = "rgba(0,0,0,0.15)";
+    ctx.beginPath();
+    ctx.ellipse(600, 785, 390, 57, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = rugColor;
+    ctx.beginPath();
+    ctx.ellipse(600, 765, 380, 50, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(600, 765, 350, 38, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+function drawSofa() {
+    const style = $("roomStyle").value;
+
+    let sofaColor = "#596c7c";
+
+    if (style === "classic") sofaColor = "#94735f";
+    if (style === "scandinavian") sofaColor = "#c1ad96";
+    if (style === "royal") sofaColor = "#70495e";
+    if (style === "minimal") sofaColor = "#c6c3bb";
+
+    // Sofa shadow
+    ctx.fillStyle = "rgba(0,0,0,0.18)";
+    ctx.beginPath();
+    ctx.ellipse(600, 730, 430, 45, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Sofa legs
+    ctx.fillStyle = "#493b32";
+    roundRect(260, 700, 22, 65, 5, "#493b32");
+    roundRect(918, 700, 22, 65, 5, "#493b32");
+
+    // Sofa base
+    roundRect(240, 565, 720, 170, 30, sofaColor);
+
+    // Sofa back
+    roundRect(260, 490, 680, 190, 32, lighten(sofaColor, 12));
+
+    // Arm rests
+    roundRect(205, 570, 105, 165, 35, sofaColor);
+    roundRect(890, 570, 105, 165, 35, sofaColor);
+
+    // Seat cushions
+    roundRect(315, 625, 270, 90, 22, lighten(sofaColor, 22));
+    roundRect(590, 625, 290, 90, 22, lighten(sofaColor, 22));
+
+    // Back cushions
+    roundRect(315, 515, 265, 135, 24, lighten(sofaColor, 25));
+    roundRect(590, 515, 290, 135, 24, lighten(sofaColor, 25));
+
+    // Cushion separators
+    ctx.strokeStyle = "rgba(0,0,0,0.12)";
+    ctx.lineWidth = 3;
+
+    ctx.beginPath();
+    ctx.moveTo(585, 525);
+    ctx.lineTo(585, 710);
+    ctx.stroke();
+
+    // Decorative cushions
+    if ($("decorations").value !== "none") {
+        roundRect(330, 555, 115, 95, 18, "#d7a77d");
+        roundRect(755, 555, 115, 95, 18, "#d7a77d");
+
+        ctx.strokeStyle = "rgba(255,255,255,0.5)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(350, 575, 75, 55);
+        ctx.strokeRect(775, 575, 75, 55);
+    }
+}
+
+function drawSideTables() {
+    if ($("decorations").value === "none") return;
+
+    // Left side table
+    ctx.fillStyle = "#76543b";
+    roundRect(75, 645, 125, 22, 8, "#76543b");
+    roundRect(88, 665, 14, 85, 4, "#76543b");
+    roundRect(172, 665, 14, 85, 4, "#76543b");
+
+    // Right side table
+    roundRect(1000, 645, 125, 22, 8, "#76543b");
+    roundRect(1015, 665, 14, 85, 4, "#76543b");
+    roundRect(1095, 665, 14, 85, 4, "#76543b");
+
+    // Small decorative objects
+    ctx.fillStyle = "#d5b36b";
+    ctx.beginPath();
+    ctx.arc(140, 630, 18, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#e7e0d4";
+    roundRect(1040, 610, 35, 35, 8, "#e7e0d4");
+}
+
+function drawPlant(x, y, scale = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    // Pot
+    ctx.fillStyle = "#b56e4f";
+    ctx.beginPath();
+    ctx.moveTo(-34, 0);
+    ctx.lineTo(34, 0);
+    ctx.lineTo(24, 60);
+    ctx.lineTo(-24, 60);
+    ctx.closePath();
+    ctx.fill();
+
+    // Leaves
+    const leaves = [
+        [-10, -100, -35, -145],
+        [5, -100, 40, -150],
+        [-15, -90, -55, -120],
+        [15, -90, 55, -120],
+        [0, -115, 0, -175],
+        [-5, -70, -45, -90],
+        [12, -65, 50, -85]
+    ];
+
+    leaves.forEach((leaf, i) => {
+        ctx.strokeStyle = "#436f49";
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(leaf[0], leaf[1], leaf[2], leaf[3]);
+        ctx.stroke();
+
+        ctx.fillStyle = i % 2 ? "#527d52" : "#75975e";
+        ctx.beginPath();
+        ctx.ellipse(leaf[2], leaf[3], 15, 29,
+                    Math.atan2(leaf[3] - leaf[1], leaf[2] - leaf[0]),
+                    0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    ctx.restore();
+}
+
+function drawDecorations() {
+    const decor = $("decorations").value;
+
+    if (decor === "none") return;
+
+    if (decor === "all" || decor === "plants") {
+        drawPlant(140, 655, 1.05);
+        drawPlant(1060, 655, 0.95);
+    }
+
+    if (decor === "all") {
+        // Small wall decorations at the sides
+        ctx.strokeStyle = "rgba(255,255,255,0.65)";
+        ctx.lineWidth = 5;
+
+        ctx.beginPath();
+        ctx.arc(105, 230, 32, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(1090, 230, 32, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+}
+
+function drawWallLights() {
+    const lightType = $("decorLights").value;
+
+    if (lightType === "none") return;
+
+    const color = lightType === "warm" ? "#ffce75" : "#ffffff";
+
+    [150, 1050].forEach(x => {
+        // Light fixture
+        ctx.fillStyle = "#765c43";
+        roundRect(x - 9, 245, 18, 42, 5, "#765c43");
+
+        // Light glow
+        const glow = ctx.createRadialGradient(x, 290, 5, x, 290, 95);
+        glow.addColorStop(0, lightType === "warm"
+            ? "rgba(255,215,140,0.34)"
+            : "rgba(255,255,255,0.35)");
+        glow.addColorStop(1, "rgba(255,255,255,0)");
+
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(x, 290, 95, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lamp bulb
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, 290, 12, 0, Math.PI * 2);
+        ctx.fill();
+    });
+}
+
+function drawPhotoFrame() {
+    if (!uploadedPhoto) return;
+
+    const size = Number($("frameSize").value);
+    const verticalPosition = Number($("verticalPosition").value);
+    const style = $("frameStyle").value;
+
+    // Larger maximum photo area
+    const maxPhotoWidth = 760;
+    const maxPhotoHeight = 330;
+
+    // Maintain uploaded photo proportions
+    const aspectRatio = uploadedPhoto.width / uploadedPhoto.height;
+
+    let baseWidth = maxPhotoWidth;
+    let baseHeight = baseWidth / aspectRatio;
+
+    if (baseHeight > maxPhotoHeight) {
+        baseHeight = maxPhotoHeight;
+        baseWidth = baseHeight * aspectRatio;
+    }
+
+    // Apply equal scaling to width and height
+    const scale = size / 100;
+
+    const photoWidth = baseWidth * scale;
+    const photoHeight = baseHeight * scale;
+
+    const padding = style === "none" ? 0 : 23;
+
+    const frameWidth = photoWidth + padding * 2;
+    const frameHeight = photoHeight + padding * 2;
+
+    const x = (canvas.width - frameWidth) / 2;
+
+    // Vertical movement area
+    const topLimit = 35;
+    const bottomLimit = 475 - frameHeight;
+
+    const y = topLimit +
+        (bottomLimit - topLimit) * (verticalPosition / 100);
+
+    // Frame shadow
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.42)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetX = 6;
+    ctx.shadowOffsetY = 10;
+
+    if (style !== "none") {
+        let gradient = ctx.createLinearGradient(
+            x, y, x + frameWidth, y + frameHeight
+        );
+
+        if (style === "gold") {
+            gradient.addColorStop(0, "#fff1b5");
+            gradient.addColorStop(0.3, "#c79a36");
+            gradient.addColorStop(0.6, "#f4d77c");
+            gradient.addColorStop(1, "#91651c");
+        } else if (style === "wood") {
+            gradient.addColorStop(0, "#b17a4b");
+            gradient.addColorStop(0.5, "#603a24");
+            gradient.addColorStop(1, "#c08a58");
+        } else if (style === "silver") {
+            gradient.addColorStop(0, "#ffffff");
+            gradient.addColorStop(0.5, "#9299a0");
+            gradient.addColorStop(1, "#eeeeee");
+        } else if (style === "white") {
+            gradient.addColorStop(0, "#ffffff");
+            gradient.addColorStop(1, "#d4d4d4");
+        } else {
+            gradient.addColorStop(0, "#484848");
+            gradient.addColorStop(1, "#111111");
+        }
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(x, y, frameWidth, frameHeight);
+    }
+
+    ctx.restore();
+
+    // Inner photo area
+    ctx.save();
+
+    ctx.beginPath();
+    ctx.rect(x + padding, y + padding, photoWidth, photoHeight);
+    ctx.clip();
+
+    // Cover the complete photo frame while preserving proportions
+    const imageAspect = uploadedPhoto.width / uploadedPhoto.height;
+    const targetAspect = photoWidth / photoHeight;
+
+    let sourceX = 0;
+    let sourceY = 0;
+    let sourceWidth = uploadedPhoto.width;
+    let sourceHeight = uploadedPhoto.height;
+
+    if (imageAspect > targetAspect) {
+        sourceWidth = uploadedPhoto.height * targetAspect;
+        sourceX = (uploadedPhoto.width - sourceWidth) / 2;
+    } else {
+        sourceHeight = uploadedPhoto.width / targetAspect;
+        sourceY = (uploadedPhoto.height - sourceHeight) / 2;
+    }
+
+    ctx.drawImage(
+        uploadedPhoto,
+        sourceX, sourceY, sourceWidth, sourceHeight,
+        x + padding, y + padding, photoWidth, photoHeight
+    );
+
+    ctx.restore();
+
+    // Subtle glass reflection
+    if (style !== "none") {
+        ctx.save();
+        ctx.globalAlpha = 0.09;
+
+        const shine = ctx.createLinearGradient(
+            x + padding, y + padding,
+            x + padding + photoWidth, y + padding + photoHeight
+        );
+
+        shine.addColorStop(0, "#ffffff");
+        shine.addColorStop(0.4, "transparent");
+        shine.addColorStop(1, "transparent");
+
+        ctx.fillStyle = shine;
+        ctx.fillRect(x + padding, y + padding, photoWidth, photoHeight);
+        ctx.restore();
+    }
+}
+
+function drawScene() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    drawRoomBackground();
+    drawRug();
+    drawDecorations();
+    drawSideTables();
+    drawWallLights();
+
+    // Draw photo before the sofa so the sofa remains in the foreground
+    drawPhotoFrame();
+    drawSofa();
+
+    // Draw plants again in front of the floor/table area
+    if ($("decorations").value === "all" ||
+        $("decorations").value === "plants") {
+        drawPlant(140, 655, 1.05);
+        drawPlant(1060, 655, 0.95);
+    }
+}
+
+function updateLabels() {
+    $("frameSizeValue").textContent = $("frameSize").value + "%";
+    $("verticalPositionValue").textContent =
+        $("verticalPosition").value + "%";
+}
+
+function resetControls() {
+    $("roomStyle").value = "modern";
+    $("wallColor").value = "cream";
+    $("frameStyle").value = "black";
+    $("frameSize").value = 75;
+    $("verticalPosition").value = 50;
+    $("decorLights").value = "warm";
+    $("decorations").value = "all";
+
+    updateLabels();
+    drawScene();
+}
+
+// Photo upload
+$("photoUpload").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        $("status").textContent = "Please select a valid image file.";
+        return;
+    }
+
+    const imageURL = URL.createObjectURL(file);
+    const image = new Image();
+
+    image.onload = function() {
+        uploadedPhoto = image;
+        URL.revokeObjectURL(imageURL);
+
+        $("status").textContent =
+            "Photo uploaded successfully! Adjust the size and vertical position.";
+
+        drawScene();
+    };
+
+    image.onerror = function() {
+        URL.revokeObjectURL(imageURL);
+        $("status").textContent =
+            "Unable to load this image. Please try another photo.";
+    };
+
+    image.src = imageURL;
+});
+
+// Live updates for all controls
+[
+    "roomStyle",
+    "wallColor",
+    "frameStyle",
+    "frameSize",
+    "verticalPosition",
+    "decorLights",
+    "decorations"
+].forEach(id => {
+    $(id).addEventListener("input", function() {
+        updateLabels();
+        drawScene();
+    });
+
+    $(id).addEventListener("change", function() {
+        updateLabels();
+        drawScene();
+    });
+});
+
+// Generate button
+$("generateBtn").addEventListener("click", function() {
+    if (!uploadedPhoto) {
+        $("status").textContent = "Please upload a photo first.";
+        return;
+    }
+
+    updateLabels();
+    drawScene();
+    $("status").textContent = "Your living room wall photo has been generated!";
+});
+
+// Reset button
+$("resetBtn").addEventListener("click", function() {
+    resetControls();
+    $("status").textContent =
+        "Settings have been reset. Your uploaded photo is still available.";
+});
+
+// Download PNG
+$("downloadBtn").addEventListener("click", function() {
+    if (!uploadedPhoto) {
+        $("status").textContent = "Please upload a photo before downloading.";
+        return;
+    }
+
+    drawScene();
+
+    canvas.toBlob(function(blob) {
+        if (!blob) {
+            $("status").textContent = "Unable to create the image. Please try again.";
+            return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "Living-Room-Wall-Photo.png";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        $("status").textContent = "Your PNG image has been downloaded.";
+    }, "image/png");
+});
+
+// Initial preview
+updateLabels();
+drawScene();
+
+</script>
+</body>
+</html>

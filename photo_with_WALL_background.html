@@ -1,0 +1,992 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wall Photo Studio - Create Beautiful Wall Photos</title>
+
+<meta name="description" content="Upload your photo and display it on beautiful wall backgrounds. Create and download realistic wall photo designs for free.">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-81X622TYDG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-81X622TYDG');
+</script>
+
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #263247;
+}
+
+header {
+    background: linear-gradient(120deg,#172554,#4338ca,#7c3aed);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin: 10px 0 0;
+    color: #e0e7ff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.panel {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.07);
+}
+
+h2 {
+    font-size: 20px;
+    margin-top: 0;
+    color: #312e81;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+input[type="file"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    font-size: 15px;
+}
+
+input[type="range"] {
+    width: 100%;
+}
+
+.wall-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
+    gap: 12px;
+}
+
+.wall-option {
+    cursor: pointer;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    background: #f8fafc;
+    padding-bottom: 9px;
+    transition: .2s;
+}
+
+.wall-option.active {
+    border-color: #4f46e5;
+    background: #eef2ff;
+}
+
+.wall-option:hover {
+    transform: translateY(-3px);
+}
+
+.wall-swatch {
+    height: 75px;
+    width: 100%;
+}
+
+.wall-option span {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    padding-top: 8px;
+}
+
+.white-wall {
+    background: linear-gradient(135deg,#fff,#e9e9e9);
+}
+
+.brick-wall {
+    background-color: #a94f38;
+    background-image:
+    linear-gradient(0deg,transparent 90%,#713b2c 91%),
+    linear-gradient(90deg,#713b2c 2px,transparent 2px);
+    background-size: 65px 35px;
+}
+
+.concrete-wall {
+    background: linear-gradient(135deg,#bfc2c6,#777d83);
+}
+
+.wood-wall {
+    background: repeating-linear-gradient(
+        90deg,#754526,#a66b3e 18px,#81502d 35px
+    );
+}
+
+.marble-wall {
+    background:
+    repeating-linear-gradient(125deg,
+    #f8f8f8 0px,
+    #ddd 3px,
+    #fafafa 9px,
+    #eee 15px);
+}
+
+.blue-wall {
+    background: linear-gradient(135deg,#193c64,#4b78a3);
+}
+
+.beige-wall {
+    background: linear-gradient(135deg,#e9d5b5,#c7a984);
+}
+
+.wallpaper-wall {
+    background-color: #ded2e9;
+    background-image:
+    radial-gradient(#aa8fba 2px,transparent 3px);
+    background-size: 24px 24px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 13px 23px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: .92;
+}
+
+.generate {
+    background: #4f46e5;
+    color: white;
+}
+
+.download {
+    background: #059669;
+    color: white;
+}
+
+.reset {
+    background: #64748b;
+    color: white;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.preview-panel {
+    text-align: center;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    margin: 15px auto;
+    border-radius: 10px;
+    background: #e5e7eb;
+    box-shadow: 0 5px 22px rgba(0,0,0,.15);
+}
+
+.hint {
+    color: #64748b;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #172554;
+    color: white;
+    margin-top: 35px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🖼️ Wall Photo Studio</h1>
+    <p>Transform Your Photograph into a Beautiful Wall Display</p>
+</header>
+
+<div class="container">
+
+    <div class="panel">
+        <h2>1. Upload Your Photograph</h2>
+
+        <div class="field">
+            <label>Select Photograph</label>
+            <input type="file" id="photoInput" accept="image/*">
+        </div>
+
+        <p class="hint">
+            Upload a JPG, PNG or WEBP photograph from your device.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2>2. Select Wall Background</h2>
+
+        <div class="wall-options">
+
+            <div class="wall-option active" data-wall="white">
+                <div class="wall-swatch white-wall"></div>
+                <span>Luxury White</span>
+            </div>
+
+            <div class="wall-option" data-wall="brick">
+                <div class="wall-swatch brick-wall"></div>
+                <span>Red Brick</span>
+            </div>
+
+            <div class="wall-option" data-wall="concrete">
+                <div class="wall-swatch concrete-wall"></div>
+                <span>Grey Concrete</span>
+            </div>
+
+            <div class="wall-option" data-wall="wood">
+                <div class="wall-swatch wood-wall"></div>
+                <span>Wooden Wall</span>
+            </div>
+
+            <div class="wall-option" data-wall="marble">
+                <div class="wall-swatch marble-wall"></div>
+                <span>White Marble</span>
+            </div>
+
+            <div class="wall-option" data-wall="blue">
+                <div class="wall-swatch blue-wall"></div>
+                <span>Royal Blue</span>
+            </div>
+
+            <div class="wall-option" data-wall="beige">
+                <div class="wall-swatch beige-wall"></div>
+                <span>Beige Wall</span>
+            </div>
+
+            <div class="wall-option" data-wall="wallpaper">
+                <div class="wall-swatch wallpaper-wall"></div>
+                <span>Designer Wallpaper</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>3. Customize Your Wall Photo</h2>
+
+        <div class="controls">
+
+            <div class="field">
+                <label>Photo Frame Style</label>
+                <select id="frameStyle">
+                    <option value="black">Classic Black</option>
+                    <option value="wood">Natural Wood</option>
+                    <option value="gold">Luxury Golden</option>
+                    <option value="white">Elegant White</option>
+                    <option value="silver">Modern Silver</option>
+                    <option value="none">Borderless Canvas</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Frame Size</label>
+                <input type="range" id="frameSize"
+                       min="35" max="85" value="58">
+                <span id="sizeValue">58%</span>
+            </div>
+
+            <div class="field">
+                <label>Wall Decoration</label>
+                <select id="decoration">
+                    <option value="none">No Decoration</option>
+                    <option value="minimal">Minimal Decoration</option>
+                    <option value="modern">Modern Wall Lighting</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button class="generate" onclick="generateWallPhoto()">
+                ✨ Generate Wall Photo
+            </button>
+
+            <button class="download" id="downloadBtn"
+                    onclick="downloadPhoto()" disabled>
+                ⬇ Download Image
+            </button>
+
+            <button class="reset" onclick="resetStudio()">
+                ↻ Reset
+            </button>
+        </div>
+    </div>
+
+    <div class="panel preview-panel">
+        <h2>4. Your Generated Wall Photo</h2>
+
+        <p class="hint">
+            Your uploaded photograph will appear as a wall-mounted frame.
+        </p>
+
+        <canvas id="resultCanvas" width="1200" height="850"></canvas>
+
+        <p class="hint">
+            High-quality generated image. Your photograph is processed
+            locally in your browser.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    Wall Photo Studio | Create Beautiful Wall Memories
+</footer>
+
+<script>
+
+const canvas = document.getElementById("resultCanvas");
+const ctx = canvas.getContext("2d");
+
+let uploadedImage = null;
+let selectedWall = "white";
+let generated = false;
+
+const walls = {
+
+    white: {
+        base: "#f3f3f1",
+        dark: "#dededb"
+    },
+
+    brick: {
+        base: "#a94f38",
+        dark: "#743a2d"
+    },
+
+    concrete: {
+        base: "#a9adb0",
+        dark: "#737a80"
+    },
+
+    wood: {
+        base: "#98613a",
+        dark: "#59371f"
+    },
+
+    marble: {
+        base: "#f2f1ed",
+        dark: "#d0d0ca"
+    },
+
+    blue: {
+        base: "#31577e",
+        dark: "#193753"
+    },
+
+    beige: {
+        base: "#dfc6a5",
+        dark: "#b99c77"
+    },
+
+    wallpaper: {
+        base: "#e2d5e8",
+        dark: "#b69ac6"
+    }
+};
+
+
+// Select wall
+
+document.querySelectorAll(".wall-option").forEach(option => {
+
+    option.addEventListener("click", function() {
+
+        document.querySelectorAll(".wall-option")
+            .forEach(item => item.classList.remove("active"));
+
+        this.classList.add("active");
+
+        selectedWall = this.dataset.wall;
+
+        if(uploadedImage) {
+            generateWallPhoto();
+        }
+
+    });
+
+});
+
+
+// Upload photo
+
+document.getElementById("photoInput")
+.addEventListener("change", function(event) {
+
+    const file = event.target.files[0];
+
+    if(!file) return;
+
+    if(!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        const img = new Image();
+
+        img.onload = function() {
+            uploadedImage = img;
+            generateWallPhoto();
+        };
+
+        img.onerror = function() {
+            alert("Unable to load this image.");
+        };
+
+        img.src = e.target.result;
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+// Frame size display
+
+document.getElementById("frameSize")
+.addEventListener("input", function() {
+
+    document.getElementById("sizeValue").textContent =
+        this.value + "%";
+
+    if(uploadedImage) generateWallPhoto();
+
+});
+
+
+// Draw wall background
+
+function drawWall() {
+
+    const w = canvas.width;
+    const h = canvas.height;
+
+    const wall = walls[selectedWall];
+
+    const gradient = ctx.createLinearGradient(0,0,w,h);
+
+    gradient.addColorStop(0,wall.base);
+    gradient.addColorStop(1,wall.dark);
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0,0,w,h);
+
+    if(selectedWall === "brick") {
+
+        for(let y=0; y<h; y+=65) {
+
+            ctx.strokeStyle = "#713b2c";
+            ctx.lineWidth = 5;
+
+            ctx.beginPath();
+            ctx.moveTo(0,y);
+            ctx.lineTo(w,y);
+            ctx.stroke();
+
+            for(let x=(y/65 % 2)*65; x<w; x+=130) {
+
+                ctx.beginPath();
+                ctx.moveTo(x,y);
+                ctx.lineTo(x,y+65);
+                ctx.stroke();
+
+            }
+        }
+
+    }
+
+    if(selectedWall === "wood") {
+
+        for(let x=0; x<w; x+=100) {
+
+            ctx.fillStyle =
+                x%200===0 ? "#704426" : "#b47b4d";
+
+            ctx.fillRect(x,0,5,h);
+
+        }
+
+        for(let i=0;i<80;i++) {
+
+            let x=Math.random()*w;
+            let y=Math.random()*h;
+
+            ctx.strokeStyle="rgba(50,25,10,.13)";
+            ctx.lineWidth=2;
+
+            ctx.beginPath();
+            ctx.moveTo(x,y);
+            ctx.bezierCurveTo(
+                x+30,y+15,
+                x-20,y+35,
+                x+40,y+65
+            );
+            ctx.stroke();
+
+        }
+
+    }
+
+    if(selectedWall === "marble") {
+
+        for(let i=0;i<35;i++) {
+
+            ctx.strokeStyle="rgba(100,100,100,.18)";
+            ctx.lineWidth=2;
+
+            ctx.beginPath();
+
+            let x=Math.random()*w;
+            let y=Math.random()*h;
+
+            ctx.moveTo(x,y);
+            ctx.bezierCurveTo(
+                x+100,y+100,
+                x-100,y+200,
+                x+150,y+300
+            );
+
+            ctx.stroke();
+
+        }
+
+    }
+
+    if(selectedWall === "wallpaper") {
+
+        for(let y=40;y<h;y+=80) {
+
+            for(let x=40;x<w;x+=80) {
+
+                ctx.fillStyle="rgba(110,70,140,.22)";
+                ctx.beginPath();
+                ctx.arc(x,y,8,0,Math.PI*2);
+                ctx.fill();
+
+            }
+
+        }
+
+    }
+
+    if(selectedWall === "concrete") {
+
+        for(let i=0;i<1200;i++) {
+
+            ctx.fillStyle = Math.random()>.5
+                ? "rgba(255,255,255,.07)"
+                : "rgba(0,0,0,.06)";
+
+            ctx.fillRect(
+                Math.random()*w,
+                Math.random()*h,
+                3,3
+            );
+
+        }
+
+    }
+
+    // Floor and wall junction
+
+    const floorGradient = ctx.createLinearGradient(0,710,0,850);
+
+    floorGradient.addColorStop(0,"#a8a09a");
+    floorGradient.addColorStop(1,"#74685f");
+
+    ctx.fillStyle=floorGradient;
+    ctx.fillRect(0,710,w,140);
+
+    ctx.fillStyle="rgba(0,0,0,.16)";
+    ctx.fillRect(0,705,w,8);
+
+    // Subtle lighting
+
+    const light = ctx.createRadialGradient(
+        600,280,50,600,280,750
+    );
+
+    light.addColorStop(0,"rgba(255,255,255,.12)");
+    light.addColorStop(1,"rgba(0,0,0,.16)");
+
+    ctx.fillStyle=light;
+    ctx.fillRect(0,0,w,h);
+
+}
+
+
+// Wall decoration
+
+function drawDecoration() {
+
+    const decoration =
+        document.getElementById("decoration").value;
+
+    if(decoration==="minimal") {
+
+        ctx.fillStyle="rgba(255,255,255,.85)";
+
+        ctx.beginPath();
+        ctx.arc(170,230,48,0,Math.PI*2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(1030,230,48,0,Math.PI*2);
+        ctx.fill();
+
+        ctx.fillStyle="#65805c";
+
+        ctx.fillRect(165,280,10,100);
+
+        ctx.fillRect(1025,280,10,100);
+
+    }
+
+    if(decoration==="modern") {
+
+        // Wall-mounted light effects
+
+        [150,1050].forEach(x => {
+
+            const glow = ctx.createRadialGradient(
+                x,170,5,x,170,150
+            );
+
+            glow.addColorStop(0,"rgba(255,235,160,.7)");
+            glow.addColorStop(1,"rgba(255,235,160,0)");
+
+            ctx.fillStyle=glow;
+            ctx.fillRect(x-150,20,300,300);
+
+            ctx.fillStyle="#f5e7ba";
+            ctx.fillRect(x-10,110,20,90);
+
+        });
+
+    }
+
+}
+
+
+// Draw photo with cover scaling
+
+function drawImageCover(img,x,y,w,h) {
+
+    const scale=Math.max(
+        w/img.width,
+        h/img.height
+    );
+
+    const sw=w/scale;
+    const sh=h/scale;
+
+    const sx=(img.width-sw)/2;
+    const sy=(img.height-sh)/2;
+
+    ctx.drawImage(
+        img,
+        sx,sy,sw,sh,
+        x,y,w,h
+    );
+
+}
+
+
+// Draw realistic photo frame
+
+function drawFrame() {
+
+    const size =
+        Number(document.getElementById("frameSize").value);
+
+    const frameStyle =
+        document.getElementById("frameStyle").value;
+
+    const frameWidth = 550 * size/58;
+
+    const aspect = uploadedImage.width / uploadedImage.height;
+
+    let photoWidth = frameWidth;
+    let photoHeight = frameWidth / aspect;
+
+    photoHeight = Math.min(photoHeight,570);
+    photoWidth = Math.min(photoWidth,850);
+
+    const framePadding = frameStyle==="none" ? 0 : 24;
+
+    const totalWidth = photoWidth + framePadding*2;
+    const totalHeight = photoHeight + framePadding*2;
+
+    const x=(canvas.width-totalWidth)/2;
+    const y=(canvas.height-totalHeight)/2-20;
+
+    // Wall shadow
+
+    ctx.save();
+
+    ctx.shadowColor="rgba(0,0,0,.55)";
+    ctx.shadowBlur=35;
+    ctx.shadowOffsetX=18;
+    ctx.shadowOffsetY=22;
+
+    ctx.fillStyle="#ffffff";
+    ctx.fillRect(x,y,totalWidth,totalHeight);
+
+    ctx.restore();
+
+    // Frame color
+
+    const frameColors = {
+
+        black:"#171717",
+        wood:"#81502d",
+        gold:"#c49a42",
+        white:"#f8f8f8",
+        silver:"#b9bec4",
+        none:"transparent"
+
+    };
+
+    if(frameStyle!=="none") {
+
+        const gradient=ctx.createLinearGradient(
+            x,y,x+totalWidth,y+totalHeight
+        );
+
+        if(frameStyle==="gold") {
+            gradient.addColorStop(0,"#fff0a8");
+            gradient.addColorStop(.35,"#b8892c");
+            gradient.addColorStop(.65,"#f4d779");
+            gradient.addColorStop(1,"#987024");
+        } else {
+            gradient.addColorStop(0,frameColors[frameStyle]);
+            gradient.addColorStop(.5,
+                frameStyle==="wood" ? "#b17a4b" :
+                frameColors[frameStyle]);
+            gradient.addColorStop(1,frameColors[frameStyle]);
+        }
+
+        ctx.fillStyle=gradient;
+        ctx.fillRect(x,y,totalWidth,totalHeight);
+
+        // Frame edge highlights
+
+        ctx.strokeStyle="rgba(255,255,255,.55)";
+        ctx.lineWidth=3;
+        ctx.strokeRect(x+3,y+3,totalWidth-6,totalHeight-6);
+
+    }
+
+    // White photo mat
+
+    if(frameStyle!=="none") {
+
+        ctx.fillStyle="#fff";
+        ctx.fillRect(
+            x+framePadding,
+            y+framePadding,
+            photoWidth,
+            photoHeight
+        );
+
+    }
+
+    // Photograph
+
+    drawImageCover(
+        uploadedImage,
+        x+framePadding,
+        y+framePadding,
+        photoWidth,
+        photoHeight
+    );
+
+    // Glass reflection
+
+    if(frameStyle!=="none") {
+
+        const reflection=ctx.createLinearGradient(
+            x,y,x+totalWidth,y+totalHeight
+        );
+
+        reflection.addColorStop(0,"rgba(255,255,255,.13)");
+        reflection.addColorStop(.25,"rgba(255,255,255,0)");
+        reflection.addColorStop(.6,"rgba(255,255,255,.04)");
+        reflection.addColorStop(1,"rgba(255,255,255,0)");
+
+        ctx.fillStyle=reflection;
+        ctx.fillRect(
+            x+framePadding,
+            y+framePadding,
+            photoWidth,
+            photoHeight
+        );
+
+    }
+
+    // Small wall mounting hook
+
+    if(frameStyle!=="none") {
+
+        ctx.fillStyle="#777";
+
+        ctx.beginPath();
+        ctx.arc(canvas.width/2,y-10,7,0,Math.PI*2);
+        ctx.fill();
+
+    }
+
+}
+
+
+// Generate image
+
+function generateWallPhoto() {
+
+    if(!uploadedImage) {
+        alert("Please upload a photograph first.");
+        return;
+    }
+
+    drawWall();
+
+    drawDecoration();
+
+    drawFrame();
+
+    generated=true;
+
+    document.getElementById("downloadBtn").disabled=false;
+
+}
+
+
+// Download generated image
+
+function downloadPhoto() {
+
+    if(!generated) {
+        alert("Please generate the wall photo first.");
+        return;
+    }
+
+    const link=document.createElement("a");
+
+    link.download="My-Wall-Photo.png";
+
+    link.href=canvas.toDataURL("image/png");
+
+    link.click();
+
+}
+
+
+// Reset
+
+function resetStudio() {
+
+    uploadedImage=null;
+    generated=false;
+    selectedWall="white";
+
+    document.getElementById("photoInput").value="";
+    document.getElementById("frameSize").value=58;
+    document.getElementById("sizeValue").textContent="58%";
+    document.getElementById("frameStyle").value="black";
+    document.getElementById("decoration").value="none";
+    document.getElementById("downloadBtn").disabled=true;
+
+    document.querySelectorAll(".wall-option")
+        .forEach(item=>item.classList.remove("active"));
+
+    document.querySelector('[data-wall="white"]')
+        .classList.add("active");
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#e5e7eb";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+}
+
+resetStudio();
+
+</script>
+
+</body>
+</html>
