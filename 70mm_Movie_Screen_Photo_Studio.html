@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>70mm Movie Screen Photo Studio</title>
+<meta name="description" content="Transform your photographs into cinematic 70mm movie screen images. Upload, generate, download, copy and share.">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-81X622TYDG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-81X622TYDG');
+</script>
+
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#101522,#202c40,#090d17);color:#fff}
+header{text-align:center;padding:28px 15px;background:linear-gradient(90deg,#111827,#26364f,#111827);border-bottom:2px solid #d6a84b}
+header h1{margin:0;font-size:30px;color:#f4c76b}
+header p{color:#ddd;margin-bottom:0}
+.container{max-width:1100px;margin:25px auto;padding:20px}
+.upload-panel{background:#1b2638;border:1px solid #40516b;border-radius:12px;padding:22px;text-align:center}
+.upload-panel h2{color:#f4c76b}
+input[type=file]{display:block;margin:18px auto;padding:12px;background:#fff;color:#222;border-radius:6px;max-width:100%}
+button{border:0;padding:12px 20px;border-radius:7px;font-size:15px;font-weight:bold;cursor:pointer;margin:6px;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.generate-btn{background:linear-gradient(135deg,#f5c76a,#d89b30);color:#111;font-size:17px;padding:14px 35px}
+.download-btn{background:#16a36b;color:#fff}.copy-btn{background:#2879d0;color:#fff}.email-btn{background:#bd7040;color:#fff}.share-btn{background:#8155c9;color:#fff}
+.movie-section{margin-top:35px;display:none}
+.movie-heading{text-align:center;color:#f4c76b;letter-spacing:3px;margin-bottom:20px}
+.movie-stage{background:radial-gradient(ellipse at 50% 0%,rgba(255,190,75,.30),transparent 55%),linear-gradient(180deg,#17120b,#050505 70%);padding:24px 20px;border:3px solid #a67c36;border-radius:12px;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 0 20px rgba(255,190,70,.5),0 0 60px rgba(255,150,30,.3),inset 0 0 35px rgba(255,190,70,.15);animation:stageGlow 4s infinite alternate}
+.movie-stage:before{content:"";position:absolute;inset:-50%;z-index:2;pointer-events:none;background:conic-gradient(from 180deg at 50% 0%,transparent 0deg,rgba(255,210,120,.12) 12deg,transparent 24deg,transparent 45deg,rgba(255,255,255,.10) 55deg,transparent 65deg,transparent 360deg);animation:lightRotate 12s linear infinite}
+.movie-stage:after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;pointer-events:none;z-index:3;background:linear-gradient(110deg,transparent,rgba(255,255,255,.16),rgba(255,220,150,.22),transparent);animation:lightSweep 5s ease-in-out infinite}
+.film-holes{display:flex;justify-content:space-between;margin:9px 2px;position:relative;z-index:1}
+.film-holes span{width:18px;height:9px;border-radius:2px;background:#777;border:1px solid #aaa;box-shadow:0 0 7px rgba(255,210,120,.25)}
+.movie-screen{width:100%;aspect-ratio:2.2/1;background:#000;overflow:hidden;position:relative;z-index:1;border:3px solid #444;box-shadow:0 0 15px rgba(255,210,110,.7),0 0 35px rgba(255,170,60,.5),0 0 70px rgba(255,120,30,.2);animation:screenGlow 3s infinite alternate}
+.movie-screen canvas{width:100%;height:100%;display:block}
+.movie-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.12) 48%,transparent 65%);background-size:250% 100%;animation:screenShine 6s infinite}
+.camera-flash{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none}
+.camera-flash.active{animation:cameraFlash .65s ease-out}
+.screen-caption{text-align:center;margin-top:15px;color:#e9c47a;font-size:13px;letter-spacing:4px;position:relative;z-index:4;text-shadow:0 0 8px #ffca65,0 0 20px #ff9e28,0 0 35px #ff7b00;animation:captionGlow 2s infinite alternate}
+.actions{text-align:center;margin-top:22px;position:relative;z-index:4}
+.note{color:#b8c4d6;font-size:13px;text-align:center;margin-top:18px}
+footer{text-align:center;padding:25px;color:#9da9ba;font-size:13px}
+@keyframes stageGlow{from{box-shadow:0 0 20px rgba(255,160,40,.3),0 0 45px rgba(255,190,70,.2)}to{box-shadow:0 0 35px rgba(255,210,100,.6),0 0 85px rgba(255,140,30,.4)}}
+@keyframes lightRotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes lightSweep{0%,100%{left:-100%}50%{left:140%}}
+@keyframes screenGlow{from{filter:brightness(1)}to{filter:brightness(1.13)}}
+@keyframes screenShine{from{background-position:150% 0}to{background-position:-150% 0}}
+@keyframes captionGlow{from{opacity:.75}to{opacity:1}}
+@keyframes cameraFlash{0%{opacity:0}12%{opacity:.95}35%{opacity:.45}100%{opacity:0}}
+@media(max-width:600px){header h1{font-size:23px}.container{padding:12px}.movie-stage{padding:10px}.movie-screen{border-width:2px}.film-holes span{width:10px;height:6px}button{font-size:13px;padding:11px 14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 70mm Movie Screen Photo Studio</h1>
+  <p>Transform Your Photograph Into a Cinematic Experience</p>
+</header>
+
+<main class="container">
+  <section class="upload-panel">
+    <h2>Upload Your Photograph</h2>
+    <p>Select a photograph to display on a cinematic 70mm movie screen.</p>
+    <input type="file" id="photoInput" accept="image/*" aria-label="Choose a photograph">
+    <button class="generate-btn" id="generateBtn">🎬 Generate Movie Screen</button>
+    <p class="note">Your original photograph is fitted without cropping. A softly blurred background fills any unused screen area.</p>
+  </section>
+
+  <section class="movie-section" id="movieSection" aria-live="polite">
+    <h2 class="movie-heading">70MM CINEMA EXPERIENCE</h2>
+    <div class="movie-stage">
+      <div class="film-holes" id="topHoles" aria-hidden="true"></div>
+      <div class="movie-screen">
+        <canvas id="movieCanvas" width="2200" height="1000">Your generated movie-screen image.</canvas>
+        <div class="camera-flash" id="cameraFlash"></div>
+      </div>
+      <div class="film-holes" id="bottomHoles" aria-hidden="true"></div>
+      <div class="screen-caption">THE BIG SCREEN EXPERIENCE</div>
+    </div>
+    <div class="actions">
+      <button class="download-btn" id="downloadBtn">⬇ Download</button>
+      <button class="copy-btn" id="copyBtn">📋 Copy Image</button>
+      <button class="email-btn" id="emailBtn">✉ Email</button>
+      <button class="share-btn" id="shareBtn">🔗 Share</button>
+    </div>
+    <p class="note">Download or share your generated 70mm cinema photograph.</p>
+  </section>
+</main>
+
+<footer>70mm Movie Screen Photo Studio | Create Your Own Cinema Experience</footer>
+
+<script>
+"use strict";
+
+let uploadedImage = null;
+const canvas = document.getElementById("movieCanvas");
+const ctx = canvas.getContext("2d");
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+
+function createFilmHoles() {
+  ["topHoles", "bottomHoles"].forEach(id => {
+    const container = document.getElementById(id);
+    for (let i = 0; i < 30; i++) {
+      const hole = document.createElement("span");
+      container.appendChild(hole);
+    }
+  });
+}
+createFilmHoles();
+
+document.getElementById("photoInput").addEventListener("change", function(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image file.");
+    this.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onerror = () => alert("Unable to read the selected photograph.");
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      uploadedImage = img;
+      generateMovie();
+    };
+    img.onerror = () => alert("Unable to load this photograph. Please try another image.");
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("generateBtn").addEventListener("click", generateMovie);
+
+function generateMovie() {
+  if (!uploadedImage) {
+    alert("Please upload a photograph first.");
+    document.getElementById("photoInput").focus();
+    return;
+  }
+
+  ctx.clearRect(0, 0, WIDTH, HEIGHT);
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+  // Fill the widescreen canvas with a dimmed, blurred version of the photo.
+  const scale = Math.max(WIDTH / uploadedImage.width, HEIGHT / uploadedImage.height);
+  const bgWidth = uploadedImage.width * scale;
+  const bgHeight = uploadedImage.height * scale;
+  ctx.save();
+  ctx.filter = "blur(35px) brightness(0.30)";
+  ctx.drawImage(uploadedImage, (WIDTH - bgWidth) / 2, (HEIGHT - bgHeight) / 2, bgWidth, bgHeight);
+  ctx.restore();
+
+  // Add subtle cinematic shading.
+  const overlay = ctx.createLinearGradient(0, 0, 0, HEIGHT);
+  overlay.addColorStop(0, "rgba(0,0,0,0.35)");
+  overlay.addColorStop(0.5, "rgba(0,0,0,0.12)");
+  overlay.addColorStop(1, "rgba(0,0,0,0.40)");
+  ctx.fillStyle = overlay;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+  // Fit the complete original photograph inside the 2.20:1 screen without cropping.
+  const padding = 35;
+  const availableWidth = WIDTH - padding * 2;
+  const availableHeight = HEIGHT - padding * 2;
+  const imageRatio = uploadedImage.width / uploadedImage.height;
+  const screenRatio = availableWidth / availableHeight;
+  let drawWidth, drawHeight;
+
+  if (imageRatio > screenRatio) {
+    drawWidth = availableWidth;
+    drawHeight = drawWidth / imageRatio;
+  } else {
+    drawHeight = availableHeight;
+    drawWidth = drawHeight * imageRatio;
+  }
+
+  const x = (WIDTH - drawWidth) / 2;
+  const y = (HEIGHT - drawHeight) / 2;
+
+  ctx.save();
+  ctx.shadowColor = "rgba(255,210,120,0.55)";
+  ctx.shadowBlur = 25;
+  ctx.drawImage(uploadedImage, x, y, drawWidth, drawHeight);
+  ctx.restore();
+
+  // Decorative illuminated frame.
+  ctx.strokeStyle = "rgba(235,190,105,0.85)";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(7, 7, WIDTH - 14, HEIGHT - 14);
+  ctx.strokeStyle = "rgba(255,255,255,0.25)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(18, 18, WIDTH - 36, HEIGHT - 36);
+
+  // Warm ambient glow across the cinema screen.
+  const glow = ctx.createRadialGradient(WIDTH / 2, 0, 10, WIDTH / 2, 0, WIDTH * 0.65);
+  glow.addColorStop(0, "rgba(255,190,90,0.12)");
+  glow.addColorStop(1, "rgba(255,190,90,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+  document.getElementById("movieSection").style.display = "block";
+
+  // Brief flash over the preview when a new image is generated.
+  const flash = document.getElementById("cameraFlash");
+  flash.classList.remove("active");
+  void flash.offsetWidth;
+  flash.classList.add("active");
+
+  document.getElementById("movieSection").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function getImageBlob() {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Image generation failed.")), "image/png");
+  });
+}
+
+async function downloadImage() {
+  try {
+    const blob = await getImageBlob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "70mm-Movie-Screen.png";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function copyImage() {
+  try {
+    if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+      throw new Error("Image clipboard is not supported here. Try Download instead.");
+    }
+    const blob = await getImageBlob();
+    await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]);
+    alert("Generated movie-screen image copied successfully!");
+  } catch (error) {
+    alert("Unable to copy image. " + error.message);
+  }
+}
+
+async function emailImage() {
+  try {
+    const blob = await getImageBlob();
+    const file = new File([blob], "70mm-Movie-Screen.png", {type:"image/png"});
+
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({
+        files:[file],
+        title:"70mm Movie Screen Photograph",
+        text:"Check out my cinematic photograph!"
+      });
+    } else {
+      const subject = encodeURIComponent("My 70mm Movie Screen Photograph");
+      const body = encodeURIComponent(
+        "I created this cinematic photograph using the 70mm Movie Screen Photo Studio. " +
+        "Please attach the downloaded 70mm-Movie-Screen.png image to this email."
+      );
+      window.location.href = "mailto:?subject=" + subject + "&body=" + body;
+      alert("Your email app has been opened. Download the generated image and attach it to your email.");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("Unable to open email sharing. Please download the image and attach it manually.");
+    }
+  }
+}
+
+async function shareImage() {
+  try {
+    const blob = await getImageBlob();
+    const file = new File([blob], "70mm-Movie-Screen.png", {type:"image/png"});
+
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({
+        files:[file],
+        title:"70mm Movie Screen",
+        text:"My cinematic photograph!"
+      });
+    } else {
+      await downloadImage();
+      alert("Image downloaded. You can now share it through your preferred application.");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("Unable to share the image. Please download it instead.");
+    }
+  }
+}
+
+document.getElementById("downloadBtn").addEventListener("click", downloadImage);
+document.getElementById("copyBtn").addEventListener("click", copyImage);
+document.getElementById("emailBtn").addEventListener("click", emailImage);
+document.getElementById("shareBtn").addEventListener("click", shareImage);
+</script>
+</body>
+</html>
