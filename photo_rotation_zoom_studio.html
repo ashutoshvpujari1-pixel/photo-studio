@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Upload a photo and create a rotating, zooming animation effect with this free Photo Rotation and Zoom Studio.">
+<title>Photo Rotation & Zoom Studio</title>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-81X622TYDG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-81X622TYDG');
+</script>
+
+
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--panel2:#1c2943;--text:#f3f6ff;--muted:#aab6d0;--accent:#7c9cff;--accent2:#b17cff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at top,#1b2a4b 0,#0b1020 55%);color:var(--text);min-height:100vh}
+header{text-align:center;padding:34px 16px 22px}header h1{margin:0 0 10px;font-size:clamp(27px,4vw,40px)}header p{color:var(--muted);margin:0}
+.wrap{width:min(1100px,94%);margin:0 auto 42px;display:grid;grid-template-columns:320px 1fr;gap:20px}
+.panel,.stage{background:rgba(21,29,50,.94);border:1px solid #2a3858;border-radius:20px;box-shadow:0 16px 45px #0005}
+.panel{padding:22px}.field{margin:0 0 21px}.field label{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-bottom:9px}.hint{color:var(--muted);font-size:12px;font-weight:400}
+input[type=file]{width:100%;padding:12px;background:var(--panel2);border:1px dashed #52658d;border-radius:12px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{width:100%;padding:11px;border-radius:10px;background:var(--panel2);color:var(--text);border:1px solid #435477}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+button{border:0;border-radius:11px;padding:12px 14px;font-weight:700;cursor:pointer;color:white;background:#344565;transition:.2s}
+button:hover{filter:brightness(1.18);transform:translateY(-1px)}button.primary{grid-column:1/-1;background:linear-gradient(110deg,var(--accent),var(--accent2));color:#10162a}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.stage{padding:18px;display:flex;flex-direction:column;min-height:570px}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.stage-top h2{font-size:17px;margin:0}.status{font-size:12px;color:#b9c9ed;background:#253554;padding:7px 10px;border-radius:30px}
+.canvas-wrap{flex:1;min-height:440px;border-radius:14px;background:radial-gradient(circle,#263654,#10182b 70%);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.placeholder{text-align:center;color:var(--muted);padding:25px}.placeholder .symbol{font-size:54px;margin-bottom:10px}
+.stage-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding-top:13px}
+footer{text-align:center;color:#8190ad;font-size:12px;padding:0 15px 25px}
+@media(max-width:780px){.wrap{grid-template-columns:1fr}.stage{min-height:480px}.canvas-wrap{min-height:350px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>✨ Photo Rotation & Zoom Studio</h1>
+  <p>Bring your photo to life with smooth clock-like rotation and zoom-in / zoom-out motion.</p>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <div class="field">
+      <label for="photoInput">Upload your photo</label>
+      <input id="photoInput" type="file" accept="image/*">
+      <div class="hint" style="margin-top:8px">JPG, PNG, WEBP and other browser-supported image formats.</div>
+    </div>
+    <div class="field">
+      <label for="speed">Rotation speed <span id="speedValue">1×</span></label>
+      <input id="speed" type="range" min="0.25" max="4" value="1" step="0.25">
+      <div class="hint">Controls how quickly the photo completes a full circle.</div>
+    </div>
+    <div class="field">
+      <label for="zoom">Zoom intensity <span id="zoomValue">1.25×</span></label>
+      <input id="zoom" type="range" min="1" max="2.5" value="1.25" step="0.05">
+      <div class="hint">The photo smoothly grows and shrinks while rotating.</div>
+    </div>
+    <div class="field">
+      <label for="direction">Rotation direction</label>
+      <select id="direction"><option value="1">Clockwise</option><option value="-1">Anti-clockwise</option></select>
+    </div>
+    <div class="field">
+      <label for="motion">Animation style</label>
+      <select id="motion"><option value="smooth">Smooth continuous rotation</option><option value="tick">Clock-second stepping</option></select>
+    </div>
+    <div class="actions">
+      <button class="primary" id="generateBtn" disabled>▶ Generate Animation</button>
+      <button id="pauseBtn" disabled>Ⅱ Pause</button>
+      <button id="resetBtn" disabled>↺ Reset</button>
+      <button id="downloadBtn" disabled>⬇ Download Photo</button>
+    </div>
+  </section>
+  <section class="stage">
+    <div class="stage-top"><h2>Live Preview</h2><span class="status" id="status">Waiting for photo</span></div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <div class="placeholder" id="placeholder"><div class="symbol">🖼️</div><strong>Your photo preview appears here</strong><p>Upload a photo, then click Generate Animation.</p></div>
+      <canvas id="canvas" hidden></canvas>
+    </div>
+    <div class="stage-bottom"><span>Tip: use a square or landscape image for the best visual effect.</span><span id="angleLabel">Angle: 0° · Zoom: 1.00×</span></div>
+  </section>
+</main>
+<footer>Your photo is processed locally in your browser. It is not uploaded to a server.</footer>
+<script>
+(() => {
+  const input = document.getElementById('photoInput');
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const placeholder = document.getElementById('placeholder');
+  const status = document.getElementById('status');
+  const angleLabel = document.getElementById('angleLabel');
+  const speed = document.getElementById('speed');
+  const zoom = document.getElementById('zoom');
+  const direction = document.getElementById('direction');
+  const motion = document.getElementById('motion');
+  const generateBtn = document.getElementById('generateBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  let photo = null, raf = null, running = false, angle = 0, zoomPhase = 0;
+  let lastTime = 0, elapsed = 0;
+
+  function updateLabels() {
+    document.getElementById('speedValue').textContent = Number(speed.value).toFixed(2).replace(/0+$/,'').replace(/\.$/,'') + '×';
+    document.getElementById('zoomValue').textContent = Number(zoom.value).toFixed(2) + '×';
+  }
+  speed.addEventListener('input', updateLabels);
+  zoom.addEventListener('input', updateLabels);
+  updateLabels();
+
+  input.addEventListener('change', () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { alert('Please choose a valid image file.'); input.value=''; return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      stopAnimation();
+      photo = img;
+      // A square canvas gives the rotating image room at every angle.
+      const side = Math.min(1400, Math.max(img.naturalWidth, img.naturalHeight));
+      canvas.width = side;
+      canvas.height = side;
+      placeholder.hidden = true;
+      canvas.hidden = false;
+      angle = 0; zoomPhase = 0;
+      drawFrame();
+      status.textContent = 'Photo ready';
+      generateBtn.disabled = false;
+      resetBtn.disabled = false;
+      downloadBtn.disabled = false;
+      pauseBtn.disabled = true;
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => { alert('Could not load this image. Please try another photo.'); URL.revokeObjectURL(url); };
+    img.src = url;
+  });
+
+  function drawFrame() {
+    if (!photo) return;
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0,0,w,h);
+    // Fit the complete original image inside the square canvas.
+    const fit = Math.min(w / photo.naturalWidth, h / photo.naturalHeight);
+    const baseW = photo.naturalWidth * fit;
+    const baseH = photo.naturalHeight * fit;
+    const maxZoom = Number(zoom.value);
+    const pulse = (1 - Math.cos(zoomPhase)) / 2;
+    const scale = 1 + (maxZoom - 1) * pulse;
+    ctx.save();
+    ctx.translate(w/2,h/2);
+    ctx.rotate(angle);
+    ctx.scale(scale,scale);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(photo,-baseW/2,-baseH/2,baseW,baseH);
+    ctx.restore();
+    angleLabel.textContent = `Angle: ${Math.round(((angle * 180 / Math.PI) % 360 + 360) % 360)}° · Zoom: ${scale.toFixed(2)}×`;
+  }
+
+  function animate(timestamp) {
+    if (!running) return;
+    if (!lastTime) lastTime = timestamp;
+    const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+    lastTime = timestamp;
+    const rate = Number(speed.value);
+    const sign = Number(direction.value);
+    // One full turn takes 6 seconds at 1×, like a clock's second hand.
+    if (motion.value === 'tick') {
+      elapsed += dt * rate;
+      angle = sign * (Math.floor(elapsed * 6) * Math.PI / 180);
+    } else {
+      angle += sign * (Math.PI * 2 / 6) * rate * dt;
+    }
+    zoomPhase += dt * 2.2 * rate;
+    drawFrame();
+    raf = requestAnimationFrame(animate);
+  }
+
+  function startAnimation() {
+    if (!photo) return;
+    if (running) return;
+    running = true; lastTime = 0;
+    status.textContent = 'Animating';
+    generateBtn.textContent = '▶ Resume Animation';
+    pauseBtn.disabled = false;
+    pauseBtn.textContent = 'Ⅱ Pause';
+    raf = requestAnimationFrame(animate);
+  }
+  function stopAnimation() {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+  }
+  generateBtn.addEventListener('click', startAnimation);
+  pauseBtn.addEventListener('click', () => {
+    if (running) {
+      stopAnimation();
+      status.textContent = 'Paused';
+      pauseBtn.textContent = '▶ Continue';
+    } else startAnimation();
+  });
+  resetBtn.addEventListener('click', () => {
+    stopAnimation(); angle = 0; zoomPhase = 0; elapsed = 0; lastTime = 0;
+    drawFrame(); status.textContent = photo ? 'Photo ready' : 'Waiting for photo';
+    generateBtn.textContent = '▶ Generate Animation';
+    pauseBtn.disabled = true; pauseBtn.textContent = 'Ⅱ Pause';
+  });
+  downloadBtn.addEventListener('click', () => {
+    if (!photo) return;
+    // Export the current preview frame as a PNG image.
+    const link = document.createElement('a');
+    link.download = 'photo-rotation-zoom.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+  window.addEventListener('beforeunload', stopAnimation);
+})();
+</script>
+</body>
+</html>
